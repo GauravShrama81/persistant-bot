@@ -1,20 +1,20 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { KAIArtifactCard } from './KAIArtifactCard';
-import { ROLE_CONFIG } from '../../data/kaiData';
-import { Badge } from '../ui/badge';
+import { ROLE_CONFIG, ROLES } from '../../data/kaiData';
 import {
-  ChevronDown, ChevronUp, BookOpen, CreditCard, CheckSquare, Target,
-  BarChart2, Mail, Zap, Users, Copy, Activity, AlertTriangle,
-  Lightbulb, CheckCircle, HelpCircle, Search, ExternalLink, Sparkles,
-  Brain, Eye, EyeOff
+  Sparkles, Brain, Eye, EyeOff, ExternalLink,
+  CreditCard, CheckSquare, BarChart2, Mail, Zap,
+  Users, Copy, Activity, AlertTriangle, Lightbulb,
+  CheckCircle, Search, Target,
 } from 'lucide-react';
 
 const iconMap = {
-  BookOpen, CreditCard, CheckSquare, Target, BarChart2, Mail, Zap, Users,
-  Copy, Activity, AlertTriangle, Lightbulb, CheckCircle, HelpCircle, Search,
+  BookOpen: require('lucide-react').BookOpen,
+  CreditCard, CheckSquare, Target, BarChart2, Mail, Zap, Users,
+  Copy, Activity, AlertTriangle, Lightbulb, CheckCircle, Search,
 };
 
-// Markdown-like bold formatter
+// Bold formatter
 const FormatText = ({ text }) => {
   if (!text) return null;
   const parts = text.split(/\*\*(.*?)\*\*/g);
@@ -30,13 +30,15 @@ const FormatText = ({ text }) => {
 };
 
 const TypingIndicator = () => (
-  <div className="flex items-end gap-1.5 mb-4 animate-fade-in">
-    <div className="flex items-center justify-center w-6 h-6 rounded-full flex-shrink-0"
-      style={{ background: 'var(--gradient-kai)' }}>
-      <Sparkles size={10} className="text-primary-foreground" />
+  <div className="flex items-end gap-2 mb-3 animate-fade-in-up">
+    <div
+      className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0"
+      style={{ background: 'var(--gradient-kai)' }}
+    >
+      <Sparkles size={11} className="text-white" />
     </div>
-    <div className="message-kai px-3 py-2.5">
-      <div className="flex items-center gap-1.5">
+    <div className="kai-msg-ai">
+      <div className="flex items-center gap-1 py-0.5">
         <div className="typing-dot" />
         <div className="typing-dot" />
         <div className="typing-dot" />
@@ -45,162 +47,142 @@ const TypingIndicator = () => (
   </div>
 );
 
-const MessageBubble = ({ message, activeRole, showThinking, onToggleThinking, onActionClick }) => {
-  const roleConfig = ROLE_CONFIG[activeRole];
-  const isUser = message.role === 'user';
-
-  return (
-    <div className={`flex items-end gap-1.5 mb-4 animate-fade-in-up ${
-      isUser ? 'flex-row-reverse' : ''
-    }`}>
-      {/* Avatar */}
-      {!isUser && (
-        <div
-          className="flex items-center justify-center w-6 h-6 rounded-full flex-shrink-0 mb-0.5"
-          style={{ background: 'var(--gradient-kai)' }}
-        >
-          <Sparkles size={10} className="text-primary-foreground" />
-        </div>
-      )}
-
-      <div className={`flex flex-col gap-1.5 ${isUser ? 'items-end' : 'items-start'} max-w-[85%]`}>
-        {/* Thinking block */}
-        {!isUser && message.thinking && (
-          <button
-            onClick={() => onToggleThinking(message.id)}
-            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors group"
-          >
-            <Brain size={11} className="group-hover:text-primary transition-colors" />
-            <span>{showThinking ? 'Hide' : 'Show'} KAI\'s thinking</span>
-            {showThinking ? <EyeOff size={10} /> : <Eye size={10} />}
-          </button>
-        )}
-
-        {showThinking && message.thinking && (
-          <div className="thinking-block px-3 py-2 w-full animate-scale-in">
-            <pre className="text-xs whitespace-pre-wrap leading-relaxed">{message.thinking.content}</pre>
-          </div>
-        )}
-
-        {/* Bubble */}
-        <div className={isUser ? 'message-user px-3.5 py-2.5' : 'message-kai px-3.5 py-2.5'}>
-          <p className={`text-sm leading-relaxed ${
-            isUser ? 'text-primary-foreground' : 'text-foreground'
-          }`}>
-            <FormatText text={message.content} />
-          </p>
-        </div>
-
-        {/* Artifacts */}
-        {!isUser && message.artifacts && message.artifacts.length > 0 && (
-          <div className="flex flex-col gap-2 w-full">
-            {message.artifacts.map((artifact, idx) => (
-              <div key={idx} className="animate-scale-in">
-                <KAIArtifactCard artifact={artifact} />
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Sources */}
-        {!isUser && message.sources && message.sources.length > 0 && (
-          <div className="flex flex-wrap gap-1.5">
-            {message.sources.map((source, idx) => (
-              <div key={idx} className="flex items-center gap-1 px-2 py-1 rounded-full bg-muted border border-border">
-                <ExternalLink size={10} className="text-muted-foreground" />
-                <span className="text-xs text-muted-foreground">{source.label}</span>
-                {source.page && <span className="text-xs text-muted-foreground/60">{source.page}</span>}
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Action buttons */}
-        {!isUser && message.actions && message.actions.length > 0 && (
-          <div className="flex flex-wrap gap-1.5">
-            {message.actions.map((action, idx) => {
-              const ActionIcon = iconMap[action.icon];
-              return (
-                <button
-                  key={idx}
-                  onClick={() => onActionClick(action)}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-all duration-200 hover:-translate-y-0.5"
-                  style={{
-                    borderColor: 'hsl(var(--primary) / 0.3)',
-                    background: 'hsl(var(--primary) / 0.05)',
-                    color: 'hsl(var(--primary))'
-                  }}
-                >
-                  {ActionIcon && <ActionIcon size={11} />}
-                  {action.label}
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Timestamp */}
-        <span className="text-xs text-muted-foreground/60 px-1">{message.timestamp}</span>
-      </div>
-    </div>
-  );
-};
-
 export const KAIChatSurface = ({
   messages, isTyping, activeRole, showThinking,
   onToggleThinking, onActionClick, quickReplies,
-  onQuickReply, welcomeMessage, messagesEndRef
+  onQuickReply, welcomeMessage, messagesEndRef,
 }) => {
-  const isEmptyHistory = !messages || messages.length === 0;
+  const isEmpty = !messages || messages.length === 0;
+  const roleConfig = ROLE_CONFIG[activeRole];
 
   return (
-    <div className="flex flex-col h-full">
-      {/* Messages area */}
-      <div className="flex-1 overflow-y-auto kai-scroll px-3 py-3">
-        {/* Welcome message */}
-        {isEmptyHistory ? (
+    <div className="flex flex-col h-full overflow-hidden">
+      <div className="flex-1 kai-scroll px-3 py-3">
+        {isEmpty ? (
+          /* Empty welcome state */
           <div className="flex flex-col items-center justify-center h-full text-center px-4 py-8">
             <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center mb-4 shadow-kai animate-pulse-ring"
+              className="w-10 h-10 rounded-xl flex items-center justify-center mb-3"
               style={{ background: 'var(--gradient-kai)' }}
             >
-              <Sparkles size={22} className="text-primary-foreground" />
+              <Sparkles size={18} className="text-white" />
             </div>
-            <h3 className="font-heading text-base font-semibold text-foreground mb-2">
-              I'm KAI
-            </h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              <FormatText text={welcomeMessage || "How can I help you today?"} />
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-52">
+              <FormatText text={welcomeMessage || 'How can I help you today?'} />
             </p>
           </div>
         ) : (
           <>
-            {/* Welcome at top */}
-            <div className="flex items-end gap-1.5 mb-4">
+            {/* Welcome bubble */}
+            <div className="flex items-end gap-2 mb-3">
               <div
-                className="flex items-center justify-center w-6 h-6 rounded-full flex-shrink-0 mb-0.5"
+                className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mb-0.5"
                 style={{ background: 'var(--gradient-kai)' }}
               >
-                <Sparkles size={10} className="text-primary-foreground" />
+                <Sparkles size={10} className="text-white" />
               </div>
-              <div className="message-kai px-3.5 py-2.5 max-w-[85%]">
-                <p className="text-sm leading-relaxed text-foreground">
-                  <FormatText text={welcomeMessage} />
-                </p>
+              <div className="kai-msg-ai">
+                <FormatText text={welcomeMessage} />
               </div>
             </div>
 
-            {/* Conversation messages */}
-            {messages.map((message) => (
-              <MessageBubble
-                key={message.id}
-                message={message}
-                activeRole={activeRole}
-                showThinking={showThinking[message.id]}
-                onToggleThinking={onToggleThinking}
-                onActionClick={onActionClick}
-              />
-            ))}
+            {/* Messages */}
+            {messages.map((msg) => {
+              const isUser = msg.role === 'user';
+              return (
+                <div
+                  key={msg.id}
+                  className={`flex mb-3 animate-fade-in-up ${
+                    isUser ? 'justify-end' : 'items-end gap-2'
+                  }`}
+                >
+                  {!isUser && (
+                    <div
+                      className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mb-0.5"
+                      style={{ background: 'var(--gradient-kai)' }}
+                    >
+                      <Sparkles size={10} className="text-white" />
+                    </div>
+                  )}
+
+                  <div className={`flex flex-col gap-1.5 ${
+                    isUser ? 'items-end' : 'items-start'
+                  } max-w-[85%]`}>
+
+                    {/* Thinking toggle */}
+                    {!isUser && msg.thinking && (
+                      <button
+                        onClick={() => onToggleThinking(msg.id)}
+                        className="flex items-center gap-1 text-xs text-muted-foreground/70 hover:text-muted-foreground transition-colors"
+                      >
+                        <Brain size={10} />
+                        <span>{showThinking ? 'Hide' : 'Show'} thinking</span>
+                      </button>
+                    )}
+
+                    {showThinking && msg.thinking && (
+                      <div className="thinking-block w-full animate-scale-in">
+                        <pre className="text-xs whitespace-pre-wrap leading-relaxed">{msg.thinking.content}</pre>
+                      </div>
+                    )}
+
+                    {/* Bubble */}
+                    {isUser ? (
+                      <div className="kai-msg-user">{msg.content}</div>
+                    ) : (
+                      <div className="kai-msg-ai">
+                        <FormatText text={msg.content} />
+                      </div>
+                    )}
+
+                    {/* Artifacts */}
+                    {!isUser && msg.artifacts && msg.artifacts.map((artifact, i) => (
+                      <div key={i} className="w-full animate-scale-in">
+                        <KAIArtifactCard artifact={artifact} />
+                      </div>
+                    ))}
+
+                    {/* Sources */}
+                    {!isUser && msg.sources && msg.sources.length > 0 && (
+                      <div className="flex flex-wrap gap-1">
+                        {msg.sources.map((src, i) => (
+                          <div key={i} className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-muted border border-border">
+                            <ExternalLink size={9} className="text-muted-foreground" />
+                            <span className="text-xs text-muted-foreground">{src.label}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Actions */}
+                    {!isUser && msg.actions && msg.actions.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {msg.actions.map((action, i) => {
+                          const ActionIcon = iconMap[action.icon];
+                          return (
+                            <button
+                              key={i}
+                              onClick={() => onActionClick(action)}
+                              className="flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium transition-all hover:-translate-y-0.5"
+                              style={{
+                                borderColor: 'hsl(var(--primary) / 0.3)',
+                                background: 'hsl(var(--primary) / 0.05)',
+                                color: 'hsl(var(--primary))'
+                              }}
+                            >
+                              {ActionIcon && <ActionIcon size={10} />}
+                              {action.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    <span className="text-xs text-muted-foreground/50 px-1">{msg.timestamp}</span>
+                  </div>
+                </div>
+              );
+            })}
           </>
         )}
 
@@ -210,20 +192,20 @@ export const KAIChatSurface = ({
 
       {/* Quick replies */}
       {quickReplies && quickReplies.length > 0 && !isTyping && (
-        <div className="px-3 pb-2">
+        <div className="px-3 pb-1.5">
           <div className="flex gap-1.5 overflow-x-auto pb-1" style={{ scrollbarWidth: 'none' }}>
-            {quickReplies.slice(0, 4).map((reply, idx) => (
+            {quickReplies.slice(0, 4).map((r, i) => (
               <button
-                key={idx}
-                onClick={() => onQuickReply(reply)}
-                className="flex-shrink-0 text-xs px-2.5 py-1.5 rounded-full border transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap"
+                key={i}
+                onClick={() => onQuickReply(r)}
+                className="flex-shrink-0 text-xs px-2.5 py-1.5 rounded-full border whitespace-nowrap transition-all hover:-translate-y-0.5"
                 style={{
                   borderColor: 'hsl(var(--primary) / 0.25)',
                   background: 'hsl(var(--primary) / 0.04)',
                   color: 'hsl(var(--primary))'
                 }}
               >
-                {reply}
+                {r}
               </button>
             ))}
           </div>

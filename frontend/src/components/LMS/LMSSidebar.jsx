@@ -1,181 +1,241 @@
 import React, { useState } from 'react';
 import {
-  LayoutDashboard, BookOpen, FileText, CheckSquare, BarChart2,
-  Calendar, Users, Settings, Bell, ChevronDown, ChevronRight,
-  GraduationCap, MessageSquare, Folder, Star, Award, Clock,
-  TrendingUp, PlayCircle, Download, HelpCircle, Menu, X
+  LayoutDashboard, BookOpen, Calendar, Inbox, Clock, HelpCircle,
+  Users, BarChart2, FileText, MessageSquare, Settings, Star,
+  CheckSquare, Bell, Layers, GraduationCap, Home, Folder,
+  ClipboardList, TrendingUp, ChevronDown
 } from 'lucide-react';
 import { ROLE_CONFIG, ROLES } from '../../data/kaiData';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
 
-const navItemsByRole = {
+// Canvas global icon rail items per role
+const globalNavByRole = {
   [ROLES.HIGHER_ED_STUDENT]: [
-    { icon: LayoutDashboard, label: 'Dashboard', active: false },
-    { icon: BookOpen, label: 'Courses', active: false,
-      children: [
-        { label: 'AI Ethics & Society', active: true },
-        { label: 'Data Structures', active: false },
-        { label: 'Intro to NLP', active: false },
-      ]
-    },
-    { icon: FileText, label: 'Assignments', active: false, badge: '2' },
-    { icon: CheckSquare, label: 'Grades', active: false },
-    { icon: Calendar, label: 'Calendar', active: false },
-    { icon: MessageSquare, label: 'Inbox', active: false, badge: '3' },
+    { icon: LayoutDashboard, label: 'Dashboard', id: 'dashboard' },
+    { icon: BookOpen, label: 'Courses', id: 'courses', active: true },
+    { icon: Users, label: 'Groups', id: 'groups' },
+    { icon: Calendar, label: 'Calendar', id: 'calendar' },
+    { icon: Inbox, label: 'Inbox', id: 'inbox', badge: '3' },
+    { icon: Clock, label: 'History', id: 'history' },
   ],
   [ROLES.HIGHER_ED_INSTRUCTOR]: [
-    { icon: LayoutDashboard, label: 'Dashboard', active: false },
-    { icon: BookOpen, label: 'Courses', active: true,
-      children: [
-        { label: 'AI Ethics & Society', active: true },
-        { label: 'Machine Learning', active: false },
-      ]
-    },
-    { icon: Users, label: 'Students', active: false },
-    { icon: BarChart2, label: 'Gradebook', active: true },
-    { icon: FileText, label: 'Assignments', active: false },
-    { icon: MessageSquare, label: 'Inbox', active: false, badge: '5' },
-    { icon: Calendar, label: 'Calendar', active: false },
+    { icon: LayoutDashboard, label: 'Dashboard', id: 'dashboard' },
+    { icon: BookOpen, label: 'Courses', id: 'courses', active: true },
+    { icon: Users, label: 'Groups', id: 'groups' },
+    { icon: Calendar, label: 'Calendar', id: 'calendar' },
+    { icon: Inbox, label: 'Inbox', id: 'inbox', badge: '5' },
+    { icon: Clock, label: 'History', id: 'history' },
   ],
   [ROLES.K12_TEACHER]: [
-    { icon: LayoutDashboard, label: 'Dashboard', active: false },
-    { icon: BookOpen, label: 'Classes', active: true,
-      children: [
-        { label: 'Grade 7 Science', active: true },
-        { label: 'Grade 7 Homeroom', active: false },
-      ]
-    },
-    { icon: Users, label: 'Students', active: false },
-    { icon: BarChart2, label: 'Progress', active: false },
-    { icon: CheckSquare, label: 'Assignments', active: false, badge: '4' },
-    { icon: MessageSquare, label: 'Messages', active: false, badge: '2' },
-    { icon: Calendar, label: 'Schedule', active: false },
+    { icon: LayoutDashboard, label: 'Dashboard', id: 'dashboard' },
+    { icon: BookOpen, label: 'Classes', id: 'courses', active: true },
+    { icon: Users, label: 'Groups', id: 'groups' },
+    { icon: Calendar, label: 'Calendar', id: 'calendar' },
+    { icon: Inbox, label: 'Inbox', id: 'inbox', badge: '2' },
+    { icon: Clock, label: 'History', id: 'history' },
   ],
   [ROLES.K12_STUDENT]: [
-    { icon: LayoutDashboard, label: 'Home', active: false },
-    { icon: BookOpen, label: 'My Classes', active: true,
-      children: [
-        { label: '7th Grade Science', active: true },
-        { label: 'Math', active: false },
-        { label: 'English', active: false },
-      ]
-    },
-    { icon: FileText, label: 'Assignments', active: false, badge: '1' },
-    { icon: Star, label: 'Grades', active: false },
-    { icon: Calendar, label: 'Calendar', active: false },
-    { icon: MessageSquare, label: 'Messages', active: false },
+    { icon: LayoutDashboard, label: 'Dashboard', id: 'dashboard' },
+    { icon: BookOpen, label: 'Courses', id: 'courses', active: true },
+    { icon: Calendar, label: 'Calendar', id: 'calendar' },
+    { icon: Inbox, label: 'Inbox', id: 'inbox' },
+    { icon: Clock, label: 'History', id: 'history' },
   ],
 };
 
+// Canvas course-specific nav per role
+const courseNavByRole = {
+  [ROLES.HIGHER_ED_STUDENT]: [
+    { icon: Home, label: 'Home', id: 'home' },
+    { icon: Bell, label: 'Announcements', id: 'announcements', badge: '1' },
+    { icon: Layers, label: 'Modules', id: 'modules', active: true },
+    { icon: FileText, label: 'Assignments', id: 'assignments', badge: '2' },
+    { icon: BarChart2, label: 'Grades', id: 'grades' },
+    { icon: Users, label: 'People', id: 'people' },
+    { icon: MessageSquare, label: 'Discussions', id: 'discussions' },
+    { icon: Folder, label: 'Files', id: 'files' },
+  ],
+  [ROLES.HIGHER_ED_INSTRUCTOR]: [
+    { icon: Home, label: 'Home', id: 'home' },
+    { icon: Bell, label: 'Announcements', id: 'announcements' },
+    { icon: Layers, label: 'Modules', id: 'modules' },
+    { icon: FileText, label: 'Assignments', id: 'assignments' },
+    { icon: ClipboardList, label: 'Grades', id: 'grades', active: true },
+    { icon: Users, label: 'People', id: 'people' },
+    { icon: MessageSquare, label: 'Discussions', id: 'discussions' },
+    { icon: BarChart2, label: 'Analytics', id: 'analytics' },
+    { icon: Folder, label: 'Files', id: 'files' },
+  ],
+  [ROLES.K12_TEACHER]: [
+    { icon: Home, label: 'Home', id: 'home' },
+    { icon: Bell, label: 'Announcements', id: 'announcements' },
+    { icon: Layers, label: 'Modules', id: 'modules', active: true },
+    { icon: FileText, label: 'Assignments', id: 'assignments', badge: '4' },
+    { icon: ClipboardList, label: 'Grades', id: 'grades' },
+    { icon: Users, label: 'People', id: 'people', active: false },
+    { icon: TrendingUp, label: 'Progress', id: 'progress', active: true },
+    { icon: MessageSquare, label: 'Discussions', id: 'discussions' },
+  ],
+  [ROLES.K12_STUDENT]: [
+    { icon: Home, label: 'Home', id: 'home' },
+    { icon: Bell, label: 'Announcements', id: 'announcements', badge: '1' },
+    { icon: Layers, label: 'Modules', id: 'modules', active: true },
+    { icon: CheckSquare, label: 'Assignments', id: 'assignments', badge: '1' },
+    { icon: Star, label: 'Grades', id: 'grades' },
+    { icon: MessageSquare, label: 'Discussions', id: 'discussions' },
+  ],
+};
+
+const courseNameByRole = {
+  [ROLES.HIGHER_ED_STUDENT]: { short: 'CS 401', full: 'AI Ethics & Society', term: 'Fall 2025' },
+  [ROLES.HIGHER_ED_INSTRUCTOR]: { short: 'CS 401', full: 'AI Ethics & Society', term: 'Fall 2025' },
+  [ROLES.K12_TEACHER]: { short: 'Gr 7 Sci', full: 'Grade 7 Science', term: 'Spring 2025' },
+  [ROLES.K12_STUDENT]: { short: 'Sci 7', full: '7th Grade Science', term: 'Spring 2025' },
+};
+
+// Canvas logo SVG (panda-style C mark)
+const CanvasLogo = () => (
+  <div className="flex items-center justify-center w-10 h-10">
+    <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+      <circle cx="20" cy="20" r="18" fill="hsl(24 100% 45%)" />
+      <text x="50%" y="50%" textAnchor="middle" dominantBaseline="central"
+        fontSize="18" fontWeight="700" fill="white" fontFamily="Arial">
+        C
+      </text>
+    </svg>
+  </div>
+);
+
 export const LMSSidebar = ({ activeRole }) => {
-  const [expanded, setExpanded] = useState({ 1: true, 3: true });
-  const navItems = navItemsByRole[activeRole] || navItemsByRole[ROLES.HIGHER_ED_STUDENT];
+  const [activeNav, setActiveNav] = useState(null);
+  const [activeCourse, setActiveCourse] = useState(null);
+
+  const globalItems = globalNavByRole[activeRole] || [];
+  const courseItems = courseNavByRole[activeRole] || [];
+  const courseName = courseNameByRole[activeRole] || {};
   const roleConfig = ROLE_CONFIG[activeRole];
 
   return (
-    <div className="lms-sidebar w-52 flex-shrink-0 flex flex-col h-full">
-      {/* Logo */}
-      <div className="px-4 py-4 border-b border-white/8">
-        <div className="flex items-center gap-2.5">
-          <div
-            className="w-8 h-8 rounded-xl flex items-center justify-center"
-            style={{ background: 'var(--gradient-kai)' }}
-          >
-            <GraduationCap size={16} className="text-primary-foreground" />
-          </div>
-          <div>
-            <span className="text-sm font-bold text-white font-heading">Kadal LMS</span>
-            <div className="flex items-center gap-1 mt-0.5">
-              <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-xs" style={{ color: 'hsl(215 15% 60%)' }}>Live</span>
-            </div>
-          </div>
+    <>
+      {/* === CANVAS GLOBAL NAV (far left icon rail) === */}
+      <div className="canvas-global-nav">
+        {/* Canvas logo top */}
+        <div className="flex items-center justify-center w-full py-3 border-b border-white/10 mb-1">
+          <CanvasLogo />
+        </div>
+
+        <TooltipProvider delayDuration={100}>
+          {globalItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = item.active || activeNav === item.id;
+            return (
+              <Tooltip key={item.id}>
+                <TooltipTrigger asChild>
+                  <button
+                    onClick={() => setActiveNav(item.id)}
+                    className={`canvas-global-nav-item ${isActive ? 'active' : ''}`}
+                  >
+                    <div className="relative">
+                      <Icon size={20} />
+                      {item.badge && (
+                        <span
+                          className="absolute -top-1.5 -right-1.5 text-white text-xs font-bold rounded-full flex items-center justify-center"
+                          style={{
+                            background: 'hsl(var(--canvas-brand))',
+                            minWidth: '16px',
+                            height: '16px',
+                            fontSize: '9px',
+                            padding: '0 3px',
+                          }}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+                    <span className="canvas-global-nav-label">{item.label}</span>
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent side="right" className="text-xs font-medium">{item.label}</TooltipContent>
+              </Tooltip>
+            );
+          })}
+        </TooltipProvider>
+
+        {/* Bottom: Help */}
+        <div className="mt-auto border-t border-white/10 w-full">
+          <TooltipProvider delayDuration={100}>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button className="canvas-global-nav-item">
+                  <HelpCircle size={20} />
+                  <span className="canvas-global-nav-label">Help</span>
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="right" className="text-xs">Help</TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
         </div>
       </div>
 
-      {/* User info */}
-      <div className="px-3 py-3 border-b border-white/8">
-        <div className="flex items-center gap-2.5">
+      {/* === CANVAS COURSE NAV (secondary sidebar) === */}
+      <div className="canvas-course-nav">
+        {/* Course header */}
+        <div className="canvas-course-header">
           <div
-            className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-primary-foreground flex-shrink-0"
-            style={{ background: 'var(--gradient-kai)' }}
+            className="text-xs font-bold uppercase tracking-wide mb-1"
+            style={{ color: 'hsl(var(--canvas-brand))' }}
           >
-            {roleConfig.user.avatar}
+            {courseName.short}
           </div>
-          <div className="min-w-0">
-            <p className="text-sm font-medium text-white truncate">{roleConfig.user.name}</p>
-            <p className="text-xs truncate" style={{ color: 'hsl(215 15% 55%)' }}>{roleConfig.shortLabel}</p>
-          </div>
+          <div className="text-sm font-semibold text-foreground leading-tight">{courseName.full}</div>
+          <div className="text-xs text-muted-foreground mt-0.5">{courseName.term}</div>
         </div>
-      </div>
 
-      {/* Navigation */}
-      <nav className="flex-1 px-2 py-3 overflow-y-auto" style={{ scrollbarWidth: 'none' }}>
-        {navItems.map((item, idx) => {
-          const Icon = item.icon;
-          const hasChildren = item.children && item.children.length > 0;
-          const isExpanded = expanded[idx];
-
-          return (
-            <div key={idx}>
+        {/* Course nav items */}
+        <nav className="flex-1 py-2 overflow-y-auto" style={{ scrollbarWidth: 'none' }}>
+          {courseItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = item.active || activeCourse === item.id;
+            return (
               <button
-                onClick={() => hasChildren && setExpanded(prev => ({ ...prev, [idx]: !prev[idx] }))}
-                className={`lms-nav-item w-full justify-between ${
-                  item.active ? 'active' : ''
-                }`}
+                key={item.id}
+                onClick={() => setActiveCourse(item.id)}
+                className={`canvas-course-nav-item w-full ${isActive ? 'active' : ''}`}
               >
-                <div className="flex items-center gap-2.5">
-                  <Icon size={15} />
-                  <span>{item.label}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  {item.badge && (
-                    <span
-                      className="text-xs px-1.5 py-0.5 rounded-full font-semibold"
-                      style={{ background: 'hsl(185 55% 40%)', color: 'white', minWidth: '18px', textAlign: 'center' }}
-                    >
-                      {item.badge}
-                    </span>
-                  )}
-                  {hasChildren && (
-                    <ChevronDown
-                      size={12}
-                      className={`transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
-                    />
-                  )}
-                </div>
+                <Icon size={15} className="flex-shrink-0" />
+                <span className="flex-1 text-left">{item.label}</span>
+                {item.badge && (
+                  <span
+                    className="text-xs font-semibold rounded-full px-1.5 py-0.5"
+                    style={{
+                      background: 'hsl(var(--canvas-brand) / 0.12)',
+                      color: 'hsl(var(--canvas-brand))',
+                    }}
+                  >
+                    {item.badge}
+                  </span>
+                )}
               </button>
+            );
+          })}
+        </nav>
 
-              {hasChildren && isExpanded && (
-                <div className="ml-4 mt-0.5 mb-1">
-                  {item.children.map((child, cIdx) => (
-                    <button
-                      key={cIdx}
-                      className={`lms-nav-item w-full text-xs py-1.5 ${
-                        child.active ? 'active' : ''
-                      }`}
-                    >
-                      <div className="w-1.5 h-1.5 rounded-full bg-current opacity-60 flex-shrink-0" />
-                      <span className="truncate">{child.label}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
+        {/* Bottom: user avatar */}
+        <div className="px-3 py-3 border-t border-border">
+          <div className="flex items-center gap-2.5">
+            <div
+              className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
+              style={{ background: 'hsl(var(--canvas-brand))' }}
+            >
+              {roleConfig.user.avatar}
             </div>
-          );
-        })}
-      </nav>
-
-      {/* Bottom */}
-      <div className="px-2 py-3 border-t border-white/8">
-        <button className="lms-nav-item w-full">
-          <Settings size={14} />
-          <span className="text-xs">Settings</span>
-        </button>
-        <button className="lms-nav-item w-full">
-          <HelpCircle size={14} />
-          <span className="text-xs">Help & Support</span>
-        </button>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-foreground truncate">{roleConfig.user.name}</p>
+              <p className="text-xs text-muted-foreground truncate">{roleConfig.shortLabel}</p>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </>
   );
 };

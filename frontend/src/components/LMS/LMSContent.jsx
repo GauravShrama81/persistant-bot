@@ -1,11 +1,10 @@
 import React from 'react';
 import { ROLES, ROLE_CONFIG, LMS_CONTEXTS } from '../../data/kaiData';
 import { Badge } from '../ui/badge';
-import { Progress } from '../ui/progress';
 import {
   Clock, BookOpen, FileText, CheckCircle, AlertCircle, TrendingUp,
   Users, BarChart2, Calendar, PlayCircle, ChevronRight, Star,
-  Lock, Award, Download, ExternalLink, Bell, Activity
+  Award, Download, ExternalLink, Bell, Activity, Search, Settings, Lock
 } from 'lucide-react';
 
 // === Higher Ed Student Content ===
@@ -459,30 +458,53 @@ export const LMSContent = ({ activeRole }) => {
 
   const ContentComponent = contentMap[activeRole] || HigherEdStudentContent;
 
+  const breadcrumb = {
+    [ROLES.HIGHER_ED_STUDENT]: ['AI Ethics & Society', 'Modules', 'Module 3'],
+    [ROLES.HIGHER_ED_INSTRUCTOR]: ['AI Ethics & Society', 'Grades'],
+    [ROLES.K12_TEACHER]: ['Grade 7 Science', 'Modules', 'Chapter 4'],
+    [ROLES.K12_STUDENT]: ['7th Grade Science', 'Modules', 'Chapter 4'],
+  }[activeRole] || [];
+
   return (
-    <div className="flex-1 overflow-y-auto kai-scroll">
-      {/* Top bar */}
-      <div className="sticky top-0 z-10 bg-background border-b border-border px-6 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-muted-foreground">Kadal LMS</span>
-          <ChevronRight size={10} className="text-muted-foreground" />
-          <span className="text-xs font-medium text-foreground">
-            {activeRole === ROLES.HIGHER_ED_STUDENT ? 'CS 401 — Module 3'
-            : activeRole === ROLES.HIGHER_ED_INSTRUCTOR ? 'CS 401 — Gradebook'
-            : activeRole === ROLES.K12_TEACHER ? 'Grade 7 Science — Ch. 4'
-            : '7th Grade Science — Ch. 4'}
-          </span>
+    <div className="flex-1 overflow-y-auto kai-scroll bg-white">
+      {/* Canvas-style top bar */}
+      <div className="canvas-top-bar sticky top-0 z-10">
+        {/* Breadcrumb */}
+        <div className="flex items-center gap-1.5 flex-1 min-w-0">
+          {breadcrumb.map((crumb, i) => (
+            <React.Fragment key={i}>
+              {i > 0 && <ChevronRight size={12} className="text-muted-foreground/50 flex-shrink-0" />}
+              <span className={`text-sm truncate ${
+                i === breadcrumb.length - 1
+                  ? 'text-foreground font-medium'
+                  : 'text-muted-foreground hover:text-foreground cursor-pointer'
+              }`}>
+                {crumb}
+              </span>
+            </React.Fragment>
+          ))}
         </div>
-        <div className="flex items-center gap-2">
-          <button className="relative w-7 h-7 flex items-center justify-center rounded-lg hover:bg-muted transition-colors">
-            <Bell size={14} className="text-muted-foreground" />
-            <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-destructive" />
+
+        {/* Top-right actions */}
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-border text-muted-foreground hover:bg-muted transition-colors">
+            <Search size={12} /> Search
           </button>
+          <button className="relative w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted transition-colors">
+            <Bell size={15} className="text-muted-foreground" />
+            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-destructive border-2 border-white" />
+          </button>
+          <div
+            className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
+            style={{ background: 'hsl(var(--canvas-brand))' }}
+          >
+            {ROLE_CONFIG[activeRole]?.user?.avatar || 'U'}
+          </div>
         </div>
       </div>
 
       {/* Main content */}
-      <div className="px-6 py-6 max-w-3xl">
+      <div className="px-8 py-6 max-w-4xl">
         <ContentComponent />
       </div>
     </div>

@@ -5,487 +5,563 @@
 @tailwind utilities;
 
 /* ============================================
-   KAI Design System - Kadal AI Assistant
-   Ocean Teal + Deep Blue Palette
+   KAI Design System
+   Canvas LMS + Superhuman-style KAI Panel
    ============================================ */
 
 @layer base {
   :root {
-    /* === Core Brand Colors (HSL) === */
-    --primary: 185 62% 32%;          /* Teal - KAI brand */
-    --primary-light: 185 55% 48%;    /* Lighter teal */
-    --primary-glow: 185 70% 58%;     /* Glow teal */
+    /* === Canvas LMS Colors === */
+    --canvas-sidebar: 207 22% 23%;       /* #2D3B45 dark blue-gray */
+    --canvas-sidebar-hover: 207 20% 28%;
+    --canvas-sidebar-active: 207 18% 32%;
+    --canvas-brand: 24 100% 45%;         /* #E66000 Canvas orange */
+    --canvas-brand-light: 24 100% 55%;
+    --canvas-nav-text: 0 0% 88%;
+    --canvas-nav-muted: 0 0% 60%;
+    --canvas-course-sidebar: 0 0% 97%;   /* light course nav */
+    --canvas-course-border: 0 0% 88%;
+
+    /* === KAI Core Brand (Teal) === */
+    --primary: 185 62% 32%;
+    --primary-light: 185 55% 48%;
+    --primary-glow: 185 70% 58%;
     --primary-foreground: 0 0% 100%;
-
-    --secondary: 215 38% 35%;        /* Ocean blue */
-    --secondary-light: 215 35% 50%;
+    --secondary: 215 38% 35%;
     --secondary-foreground: 0 0% 100%;
-
-    --accent: 165 48% 42%;           /* Seafoam green */
-    --accent-light: 165 45% 58%;
+    --accent: 165 48% 42%;
     --accent-foreground: 0 0% 100%;
 
-    /* === KAI Specific === */
-    --kai-primary: 185 62% 32%;
-    --kai-primary-rgb: 30 130 140;   /* for opacity tricks */
-    --kai-surface: 185 30% 97%;      /* Very light teal surface */
-    --kai-border: 185 25% 86%;
-    --kai-glow: 185 70% 58% / 0.15;
+    /* === KAI Panel (Superhuman clean white) === */
+    --kai-panel-bg: 0 0% 100%;
+    --kai-panel-border: 0 0% 91%;
+    --kai-panel-header: 0 0% 99%;
+    --kai-panel-section: 0 0% 97%;
+    --kai-input-bg: 0 0% 98%;
+    --kai-input-border: 0 0% 88%;
+    --kai-msg-user-bg: 185 62% 32%;
+    --kai-msg-ai-bg: 0 0% 97%;
+    --kai-msg-ai-border: 0 0% 90%;
+    --kai-skill-hover: 0 0% 96%;
+    --kai-skill-active: 185 30% 96%;
+    --kai-skill-active-border: 185 40% 82%;
 
-    /* === Backgrounds === */
-    --background: 210 30% 97%;       /* Light cool gray */
-    --background-alt: 210 25% 94%;
-    --surface: 0 0% 100%;
-    --surface-elevated: 0 0% 100%;
-
-    /* === Text === */
-    --foreground: 215 40% 15%;       /* Dark navy */
-    --foreground-muted: 215 25% 42%;
-    --foreground-subtle: 215 20% 60%;
-
-    /* === UI Elements === */
-    --card: 0 0% 100%;
-    --card-foreground: 215 40% 15%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 215 40% 15%;
-    --muted: 210 20% 94%;
-    --muted-foreground: 215 18% 50%;
-    --border: 210 22% 88%;
-    --input: 210 22% 92%;
-    --ring: 185 62% 32%;
-
-    /* === Semantic States === */
-    --destructive: 0 72% 52%;
-    --destructive-foreground: 0 0% 100%;
-    --success: 152 55% 38%;
-    --success-foreground: 0 0% 100%;
-    --warning: 38 90% 50%;
-    --warning-foreground: 0 0% 100%;
-    --info: 215 80% 50%;
-    --info-foreground: 0 0% 100%;
-
-    /* === Role Colors === */
-    --role-higher-ed-student: 220 70% 50%;    /* Blue */
-    --role-higher-ed-instructor: 270 55% 50%; /* Purple */
-    --role-k12-teacher: 152 52% 38%;          /* Green */
-    --role-k12-student: 30 85% 55%;           /* Orange */
-
-    /* === Chart Colors === */
-    --chart-1: 185 62% 32%;
-    --chart-2: 215 38% 35%;
-    --chart-3: 165 48% 42%;
-    --chart-4: 38 80% 55%;
-    --chart-5: 0 72% 52%;
+    /* === KAI Floating Blob === */
+    --kai-blob: 0 0% 8%;                 /* near-black */
+    --kai-blob-text: 0 0% 100%;
 
     /* === Gradients === */
     --gradient-kai: linear-gradient(135deg, hsl(185 62% 30%), hsl(215 45% 38%));
-    --gradient-surface: linear-gradient(180deg, hsl(185 25% 97%), hsl(210 22% 98%));
-    --gradient-hero: linear-gradient(135deg, hsl(185 62% 28%), hsl(215 48% 32%));
+    --gradient-canvas-sidebar: linear-gradient(180deg, hsl(207 22% 23%), hsl(207 20% 20%));
+
+    /* === App backgrounds === */
+    --background: 0 0% 96%;
+    --foreground: 215 25% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 215 15% 48%;
+    --border: 0 0% 88%;
+    --input: 0 0% 91%;
+    --ring: 185 62% 32%;
+
+    /* === Semantic === */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 55% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 90% 48%;
+    --warning-foreground: 0 0% 100%;
 
     /* === Shadows === */
-    --shadow-sm: 0 1px 3px hsl(215 40% 15% / 0.08);
-    --shadow-md: 0 4px 12px hsl(215 40% 15% / 0.10);
-    --shadow-lg: 0 8px 24px hsl(215 40% 15% / 0.12);
+    --shadow-sm: 0 1px 3px hsl(0 0% 0% / 0.07);
+    --shadow-md: 0 4px 12px hsl(0 0% 0% / 0.09);
+    --shadow-panel: -2px 0 20px hsl(0 0% 0% / 0.08);
+    --shadow-blob: 0 4px 24px hsl(0 0% 0% / 0.28);
     --shadow-kai: 0 4px 20px hsl(185 62% 32% / 0.18);
-    --shadow-panel: -4px 0 32px hsl(215 40% 15% / 0.10);
-    --shadow-glow: 0 0 20px hsl(185 62% 58% / 0.25);
 
-    /* === Animations === */
-    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-
-    /* === Border Radius === */
-    --radius: 0.625rem;
-    --radius-sm: 0.375rem;
-    --radius-lg: 0.875rem;
-    --radius-xl: 1.25rem;
-    --radius-2xl: 1.5rem;
+    /* === Radius === */
+    --radius: 0.5rem;
+    --radius-sm: 0.25rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.25rem;
     --radius-full: 9999px;
 
-    /* === Spacing Scale === */
-    --space-xs: 0.25rem;
-    --space-sm: 0.5rem;
-    --space-md: 1rem;
-    --space-lg: 1.5rem;
-    --space-xl: 2rem;
-  }
-
-  .dark {
-    --background: 215 35% 10%;
-    --background-alt: 215 32% 13%;
-    --surface: 215 30% 14%;
-    --foreground: 185 15% 92%;
-    --foreground-muted: 185 12% 68%;
-    --foreground-subtle: 185 10% 52%;
-    --card: 215 30% 14%;
-    --card-foreground: 185 15% 92%;
-    --popover: 215 28% 16%;
-    --popover-foreground: 185 15% 92%;
-    --primary: 185 55% 48%;
-    --primary-foreground: 215 40% 8%;
-    --secondary: 215 30% 22%;
-    --secondary-foreground: 185 15% 88%;
-    --muted: 215 28% 18%;
-    --muted-foreground: 215 15% 55%;
-    --accent: 165 45% 45%;
-    --accent-foreground: 0 0% 100%;
-    --border: 215 25% 20%;
-    --input: 215 25% 20%;
-    --ring: 185 55% 48%;
-    --kai-surface: 215 30% 16%;
-    --kai-border: 215 25% 22%;
+    /* === Transitions === */
+    --transition-fast: 0.15s cubic-bezier(0.4,0,0.2,1);
+    --transition-base: 0.25s cubic-bezier(0.4,0,0.2,1);
+    --transition-spring: 0.4s cubic-bezier(0.34,1.56,0.64,1);
   }
 }
 
 @layer base {
-  * {
-    @apply border-border box-border;
-  }
-
+  * { @apply border-border box-border; }
   body {
     @apply bg-background text-foreground;
     font-family: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    font-size: 15px;
+    text-align: left;
   }
-
-  h1, h2, h3 {
+  h1,h2,h3,h4 {
     font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.025em;
-  }
-
-  h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 500;
+    letter-spacing: -0.02em;
   }
 }
 
-/* === KAI Panel Core === */
+/* =====================
+   CANVAS LMS STYLES
+   ===================== */
 @layer components {
+
+  /* Canvas global icon rail */
+  .canvas-global-nav {
+    background: hsl(var(--canvas-sidebar));
+    width: 68px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    z-index: 40;
+  }
+
+  .canvas-global-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    padding: 10px 0;
+    cursor: pointer;
+    position: relative;
+    color: hsl(var(--canvas-nav-muted));
+    transition: color var(--transition-fast), background var(--transition-fast);
+  }
+
+  .canvas-global-nav-item:hover {
+    background: hsl(var(--canvas-sidebar-hover));
+    color: hsl(var(--canvas-nav-text));
+  }
+
+  .canvas-global-nav-item.active {
+    color: hsl(0 0% 100%);
+    background: hsl(var(--canvas-sidebar-active));
+  }
+
+  .canvas-global-nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 28px;
+    background: hsl(var(--canvas-brand));
+    border-radius: 0 2px 2px 0;
+  }
+
+  .canvas-global-nav-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-align: center;
+    line-height: 1;
+  }
+
+  /* Canvas course nav */
+  .canvas-course-nav {
+    width: 200px;
+    flex-shrink: 0;
+    background: hsl(0 0% 100%);
+    border-right: 1px solid hsl(var(--canvas-course-border));
+    display: flex;
+    flex-direction: column;
+  }
+
+  .canvas-course-header {
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid hsl(var(--canvas-course-border));
+  }
+
+  .canvas-course-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px;
+    font-size: 13px;
+    color: hsl(215 20% 35%);
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    text-decoration: none;
+  }
+
+  .canvas-course-nav-item:hover {
+    background: hsl(0 0% 95%);
+    color: hsl(215 25% 20%);
+  }
+
+  .canvas-course-nav-item.active {
+    background: hsl(24 100% 45% / 0.07);
+    color: hsl(24 85% 38%);
+    border-left-color: hsl(var(--canvas-brand));
+    font-weight: 600;
+  }
+
+  /* Canvas top header bar */
+  .canvas-top-bar {
+    height: 56px;
+    background: hsl(0 0% 100%);
+    border-bottom: 1px solid hsl(var(--canvas-course-border));
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  /* =====================
+     KAI PANEL (Superhuman)
+     ===================== */
+
   .kai-panel {
-    background: hsl(var(--surface));
-    border-left: 1px solid hsl(var(--border));
+    background: hsl(var(--kai-panel-bg));
+    border-left: 1px solid hsl(var(--kai-panel-border));
     box-shadow: var(--shadow-panel);
-  }
-
-  .kai-header {
-    background: var(--gradient-kai);
-    color: hsl(var(--primary-foreground));
-  }
-
-  .kai-surface {
-    background: hsl(var(--kai-surface));
-    border: 1px solid hsl(var(--kai-border));
-  }
-
-  .kai-skill-rail {
-    background: hsl(var(--background));
-    border-left: 1px solid hsl(var(--border));
-  }
-
-  .kai-icon-btn {
-    @apply flex items-center justify-center w-9 h-9 rounded-lg;
-    color: hsl(var(--foreground-subtle));
-    transition: background var(--transition-fast), color var(--transition-fast);
-  }
-
-  .kai-icon-btn:hover {
-    background: hsl(var(--muted));
-    color: hsl(var(--foreground));
-  }
-
-  .kai-icon-btn.active {
-    background: hsl(var(--primary) / 0.12);
-    color: hsl(var(--primary));
-  }
-
-  /* Message Bubbles */
-  .message-user {
-    background: var(--gradient-kai);
-    color: hsl(var(--primary-foreground));
-    border-radius: 18px 18px 4px 18px;
-  }
-
-  .message-kai {
-    background: hsl(var(--surface));
-    border: 1px solid hsl(var(--border));
-    border-radius: 18px 18px 18px 4px;
-    color: hsl(var(--foreground));
-  }
-
-  /* Artifact Cards */
-  .artifact-card {
-    background: hsl(var(--kai-surface));
-    border: 1px solid hsl(var(--kai-border));
-    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    height: 100%;
     overflow: hidden;
   }
 
-  .artifact-header {
-    background: var(--gradient-kai);
-    padding: 0.625rem 0.875rem;
-    color: hsl(var(--primary-foreground));
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+  .kai-inner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
   }
 
-  /* Suggestion Strip */
-  .suggestion-card {
-    background: hsl(var(--primary) / 0.06);
-    border: 1px solid hsl(var(--primary) / 0.2);
-    border-radius: var(--radius-lg);
-    transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+  /* KAI role dropdown header */
+  .kai-role-header {
+    background: hsl(var(--kai-panel-header));
+    border-bottom: 1px solid hsl(var(--kai-panel-border));
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .kai-role-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 6px;
     cursor: pointer;
+    transition: background var(--transition-fast);
+    flex: 1;
+    min-width: 0;
   }
 
-  .suggestion-card:hover {
-    background: hsl(var(--primary) / 0.10);
-    border-color: hsl(var(--primary) / 0.35);
+  .kai-role-trigger:hover {
+    background: hsl(var(--kai-skill-hover));
+  }
+
+  /* Context strip */
+  .kai-context-strip {
+    background: hsl(0 0% 98%);
+    border-bottom: 1px solid hsl(var(--kai-panel-border));
+    padding: 7px 14px;
+    font-size: 11px;
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Section tabs */
+  .kai-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: hsl(var(--muted-foreground));
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .kai-tab.active {
+    color: hsl(var(--primary));
+    border-bottom-color: hsl(var(--primary));
+  }
+
+  .kai-tab:hover:not(.active) {
+    color: hsl(var(--foreground));
+    background: hsl(var(--kai-skill-hover));
+  }
+
+  /* Message bubbles */
+  .kai-msg-user {
+    background: hsl(var(--kai-msg-user-bg));
+    color: hsl(0 0% 100%);
+    border-radius: 16px 16px 4px 16px;
+    padding: 9px 13px;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 82%;
+    align-self: flex-end;
+  }
+
+  .kai-msg-ai {
+    background: hsl(var(--kai-msg-ai-bg));
+    color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--kai-msg-ai-border));
+    border-radius: 16px 16px 16px 4px;
+    padding: 9px 13px;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 88%;
+  }
+
+  /* Suggestion chips */
+  .kai-suggestion {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card));
+    cursor: pointer;
+    text-align: left;
+    transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    width: 100%;
+  }
+
+  .kai-suggestion:hover {
+    background: hsl(var(--kai-skill-hover));
+    border-color: hsl(var(--primary) / 0.3);
     transform: translateY(-1px);
   }
 
-  /* Nudge Badge */
-  .nudge-badge {
-    background: hsl(var(--warning) / 0.12);
-    border: 1px solid hsl(var(--warning) / 0.3);
-    color: hsl(38 75% 38%);
-    border-radius: var(--radius-full);
-    padding: 2px 8px;
-    font-size: 0.7rem;
-    font-weight: 600;
+  /* Skill row items (Superhuman list style) */
+  .kai-skill-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    cursor: pointer;
+    border-radius: 6px;
+    margin: 1px 6px;
+    transition: background var(--transition-fast);
+  }
+
+  .kai-skill-row:hover {
+    background: hsl(var(--kai-skill-hover));
+  }
+
+  .kai-skill-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: hsl(var(--muted));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background var(--transition-fast);
+  }
+
+  .kai-skill-row:hover .kai-skill-icon {
+    background: hsl(var(--primary) / 0.1);
+  }
+
+  /* Cluster section header */
+  .kai-cluster-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: hsl(var(--muted-foreground));
+    margin-top: 4px;
+  }
+
+  /* Artifacts */
+  .artifact-card {
+    border: 1px solid hsl(var(--kai-panel-border));
+    border-radius: 10px;
+    overflow: hidden;
+    background: hsl(var(--card));
+    margin-top: 6px;
+  }
+
+  .artifact-header {
+    background: hsl(var(--muted));
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid hsl(var(--border));
   }
 
-  /* Context Bar */
-  .context-bar {
-    background: hsl(var(--primary) / 0.05);
-    border-bottom: 1px solid hsl(var(--primary) / 0.12);
-  }
-
-  /* Thinking Block */
+  /* Thinking block */
   .thinking-block {
-    background: hsl(var(--muted));
-    border-left: 3px solid hsl(var(--primary) / 0.4);
-    border-radius: 0 var(--radius) var(--radius) 0;
-    font-size: 0.8rem;
-    color: hsl(var(--foreground-muted));
-    font-style: italic;
+    background: hsl(0 0% 97%);
+    border-left: 2px solid hsl(var(--primary) / 0.35);
+    padding: 8px 12px;
+    font-size: 11px;
+    color: hsl(var(--muted-foreground));
+    font-family: 'Space Grotesk', monospace;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 4px;
   }
 
-  /* Skill Cluster Buttons */
-  .skill-cluster-btn {
-    @apply flex flex-col items-center gap-1 w-10 h-10 rounded-xl justify-center;
-    transition: background var(--transition-fast), transform var(--transition-fast);
-    cursor: pointer;
-    position: relative;
-  }
-
-  .skill-cluster-btn:hover {
-    background: hsl(var(--muted));
-    transform: scale(1.05);
-  }
-
-  .skill-cluster-btn.active {
-    background: hsl(var(--primary) / 0.12);
-    color: hsl(var(--primary));
-    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.2);
-  }
-
-  /* LMS Sidebar */
-  .lms-sidebar {
-    background: hsl(215 35% 16%);
-    color: hsl(215 15% 80%);
-  }
-
-  .lms-nav-item {
-    @apply flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm;
-    color: hsl(215 15% 72%);
-    transition: background var(--transition-fast), color var(--transition-fast);
-  }
-
-  .lms-nav-item:hover {
-    background: hsl(215 25% 22%);
-    color: hsl(0 0% 95%);
-  }
-
-  .lms-nav-item.active {
-    background: hsl(185 50% 28%);
-    color: hsl(185 80% 88%);
-    font-weight: 500;
-  }
-
-  /* Role Badge */
-  .role-badge {
-    border-radius: var(--radius-full);
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+  /* Nudge badge */
+  .nudge-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    padding: 2px 7px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: hsl(38 90% 48% / 0.12);
+    border: 1px solid hsl(38 90% 48% / 0.3);
+    color: hsl(38 75% 36%);
   }
+
+  /* Floating KAI blob */
+  .kai-float-trigger {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: hsl(var(--kai-blob));
+    color: hsl(var(--kai-blob-text));
+    border-radius: 24px 0 0 24px;
+    padding: 12px 14px 12px 16px;
+    cursor: pointer;
+    box-shadow: var(--shadow-blob);
+    transition: padding var(--transition-base), background var(--transition-fast);
+    writing-mode: horizontal-tb;
+  }
+
+  .kai-float-trigger:hover {
+    background: hsl(0 0% 15%);
+    padding-right: 18px;
+  }
+
+  /* KAI input area */
+  .kai-input-area {
+    border-top: 1px solid hsl(var(--kai-panel-border));
+    padding: 10px 12px;
+    background: hsl(var(--kai-panel-bg));
+    flex-shrink: 0;
+  }
+
+  .kai-input-box {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid hsl(var(--kai-input-border));
+    border-radius: 10px;
+    background: hsl(var(--kai-input-bg));
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .kai-input-box:focus-within {
+    border-color: hsl(var(--primary) / 0.4);
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.08);
+  }
+
+  /* Kai scroll */
+  .kai-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+    overflow-y: auto;
+  }
+  .kai-scroll::-webkit-scrollbar { width: 4px; }
+  .kai-scroll::-webkit-scrollbar-track { background: transparent; }
+  .kai-scroll::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 9999px; }
+
+  /* Progress */
+  .kai-progress { background: hsl(var(--muted)); border-radius: 9999px; overflow: hidden; }
+  .kai-progress-fill { background: var(--gradient-kai); border-radius: 9999px; transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
 
   /* Typing indicator */
   .typing-dot {
-    width: 6px;
-    height: 6px;
+    width: 6px; height: 6px;
     border-radius: 50%;
-    background: hsl(var(--primary));
+    background: hsl(var(--muted-foreground));
     animation: typingBounce 1.2s ease-in-out infinite;
   }
-
   .typing-dot:nth-child(2) { animation-delay: 0.2s; }
   .typing-dot:nth-child(3) { animation-delay: 0.4s; }
 
   /* Flashcard */
-  .flashcard {
-    perspective: 1000px;
-  }
-
+  .flashcard { perspective: 1000px; }
   .flashcard-inner {
-    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
     transform-style: preserve-3d;
     position: relative;
   }
-
-  .flashcard-inner.flipped {
-    transform: rotateY(180deg);
-  }
-
-  .flashcard-front, .flashcard-back {
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-  }
-
-  .flashcard-back {
-    transform: rotateY(180deg);
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-  }
-
-  /* Shimmer loading */
-  .shimmer {
-    background: linear-gradient(
-      90deg,
-      hsl(var(--muted)) 0%,
-      hsl(var(--border)) 50%,
-      hsl(var(--muted)) 100%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 1.8s infinite;
-  }
-
-  /* Progress bar */
-  .kai-progress {
-    background: hsl(var(--muted));
-    border-radius: var(--radius-full);
-    overflow: hidden;
-  }
-
-  .kai-progress-fill {
-    background: var(--gradient-kai);
-    border-radius: var(--radius-full);
-    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  /* Scrollbar styling */
-  .kai-scroll {
-    scrollbar-width: thin;
-    scrollbar-color: hsl(var(--border)) transparent;
-  }
-
-  .kai-scroll::-webkit-scrollbar {
-    width: 4px;
-  }
-
-  .kai-scroll::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  .kai-scroll::-webkit-scrollbar-thumb {
-    background: hsl(var(--border));
-    border-radius: 9999px;
-  }
+  .flashcard-inner.flipped { transform: rotateY(180deg); }
+  .flashcard-front, .flashcard-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .flashcard-back { transform: rotateY(180deg); position: absolute; inset: 0; }
 }
 
-/* === Keyframe Animations === */
+/* Keyframes */
 @keyframes typingBounce {
-  0%, 60%, 100% { transform: translateY(0); opacity: 0.7; }
-  30% { transform: translateY(-6px); opacity: 1; }
+  0%,60%,100% { transform: translateY(0); opacity: 0.6; }
+  30% { transform: translateY(-5px); opacity: 1; }
 }
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-@keyframes slideInRight {
-  from { transform: translateX(100%); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
-}
-
-@keyframes slideInLeft {
-  from { transform: translateX(-100%); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
-}
-
 @keyframes fadeInUp {
-  from { transform: translateY(12px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from { transform: translateY(10px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
 }
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4); }
-  70% { box-shadow: 0 0 0 8px hsl(var(--primary) / 0); }
-  100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); }
-}
-
 @keyframes scaleIn {
-  from { transform: scale(0.92); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from { transform: scale(0.95); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
 }
-
+@keyframes slideInRight {
+  from { transform: translateX(40px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
 @keyframes accordion-down {
   from { height: 0; opacity: 0; }
-  to { height: var(--radix-accordion-content-height); opacity: 1; }
+  to   { height: var(--radix-accordion-content-height); opacity: 1; }
 }
-
 @keyframes accordion-up {
   from { height: var(--radix-accordion-content-height); opacity: 1; }
-  to { height: 0; opacity: 0; }
+  to   { height: 0; opacity: 0; }
+}
+@keyframes shimmer {
+  0%  { background-position: -200% 0; }
+  100%{ background-position:  200% 0; }
 }
 
-.animate-slide-in-right { animation: slideInRight var(--transition-base) forwards; }
-.animate-slide-in-left { animation: slideInLeft var(--transition-base) forwards; }
-.animate-fade-in-up { animation: fadeInUp 0.3s ease forwards; }
-.animate-fade-in { animation: fadeIn var(--transition-fast) forwards; }
-.animate-scale-in { animation: scaleIn 0.2s ease forwards; }
-.animate-pulse-ring { animation: pulse-ring 2s infinite; }
-
-/* Debug wrappers */
-@layer base {
-  [data-debug-wrapper="true"] { display: contents !important; }
-  [data-debug-wrapper="true"] > * {
-    margin-left: inherit; margin-right: inherit; margin-top: inherit; margin-bottom: inherit;
-    padding-left: inherit; padding-right: inherit; padding-top: inherit; padding-bottom: inherit;
-    column-gap: inherit; row-gap: inherit; gap: inherit;
-    border-left-width: inherit; border-right-width: inherit; border-top-width: inherit; border-bottom-width: inherit;
-    border-left-style: inherit; border-right-style: inherit; border-top-style: inherit; border-bottom-style: inherit;
-    border-left-color: inherit; border-right-color: inherit; border-top-color: inherit; border-bottom-color: inherit;
-  }
-}
+.animate-fade-in-up  { animation: fadeInUp 0.28s ease forwards; }
+.animate-scale-in    { animation: scaleIn 0.2s ease forwards; }
+.animate-slide-in-right { animation: slideInRight 0.3s ease forwards; }
