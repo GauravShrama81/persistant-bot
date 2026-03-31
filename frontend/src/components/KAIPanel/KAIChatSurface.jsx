@@ -170,7 +170,7 @@ export const KAIChatSurface = ({
               I'm KAI
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              {welcomeMessage || "How can I help you today?"}
+              <FormatText text={welcomeMessage || "How can I help you today?"} />
             </p>
           </div>
         ) : (

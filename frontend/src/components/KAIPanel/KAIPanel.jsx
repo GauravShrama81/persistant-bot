@@ -14,6 +14,7 @@ import {
   Lightbulb, FileText, Search, Map, Clock, Network, Image,
   Layout, MessageSquare, Table, ClipboardList, GitBranch, Activity,
   AlertTriangle, Mail, Users, Copy, CheckCircle, HelpCircle, Radar,
+  RotateCcw, Trash2,
 } from 'lucide-react';
 
 const clusterIconMap = {
@@ -40,7 +41,7 @@ export const KAIPanel = ({
   setInputValue, togglePanel, closePanel, switchRole,
   toggleThinking, sendMessage, handleSuggestionClick,
   handleSkillClick, handleQuickReply, handleActionClick,
-  setHistoryView, historyView,
+  setHistoryView, historyView, clearConversation,
 }) => {
   const [activeSection, setActiveSection] = useState('chat'); // 'chat' | 'skills'
   const [activeClusterIdx, setActiveClusterIdx] = useState(null);
@@ -105,6 +106,13 @@ export const KAIPanel = ({
               >
                 {roleConfig.shortLabel}
               </span>
+              <button
+                onClick={clearConversation}
+                className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-primary-foreground/10 transition-colors"
+                title="New conversation"
+              >
+                <RotateCcw size={13} className="text-primary-foreground" />
+              </button>
               <button
                 onClick={togglePanel}
                 className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-primary-foreground/10 transition-colors"

@@ -35,6 +35,7 @@ function KAIApp() {
     handleQuickReply: kai.handleQuickReply,
     handleActionClick: kai.handleActionClick,
     setHistoryView: kai.setHistoryView,
+    clearConversation: kai.clearConversation,
   };
 
   return (
