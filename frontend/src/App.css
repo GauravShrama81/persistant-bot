@@ -1,0 +1,26 @@
+/* App-level resets only. All design tokens in index.css */
+.App {
+  min-height: 100vh;
+}
+
+/* Prevent text-align center inheritance */
+body, .App {
+  text-align: left;
+}
+
+/* Smooth scrolling globally */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visible styles */
+:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+
+/* Selection color */
+::selection {
+  background: hsl(var(--primary) / 0.15);
+  color: hsl(var(--foreground));
+}
