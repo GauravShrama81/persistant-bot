@@ -1,553 +1,439 @@
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================
+/* ============================================================
    KAI Design System
-   Canvas LMS + Superhuman-style KAI Panel
-   ============================================ */
+   Colours: Employment Hero — Deep Purple + Teal
+   Font:    DM Sans (clean, geometric, highly readable)
+   ============================================================ */
 
 @layer base {
   :root {
-    /* === Canvas LMS Colors === */
-    --canvas-sidebar: 207 22% 23%;       /* #2D3B45 dark blue-gray */
+    /* ── Employment Hero palette ─────────────────── */
+    --eh-purple:        262 68% 40%;   /* #4B2D9C  deep brand purple */
+    --eh-purple-mid:    262 60% 54%;   /* #7B52CC  mid purple        */
+    --eh-purple-light:  262 55% 93%;   /* #EDE8F9  pale purple tint  */
+    --eh-teal:          176 100% 36%;  /* #00B5AA  brand teal        */
+    --eh-teal-light:    176 80%  92%;  /* #D6F6F4  pale teal tint    */
+    --eh-dark:          240 20%  13%;  /* #1A1A2E  near-black        */
+    --eh-mid:           240 12%  35%;  /* #474762  medium text       */
+    --eh-muted:         240  8%  58%;  /* #888899  muted text        */
+
+    /* ── KAI semantic tokens (maps to EH palette) ─ */
+    --primary:            262 68% 40%;
+    --primary-light:      262 60% 54%;
+    --primary-glow:       262 55% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary:           176 100% 36%;
+    --secondary-foreground: 240 20% 13%;
+
+    --accent:           176 100% 36%;
+    --accent-foreground: 240 20% 13%;
+
+    /* ── Canvas LMS sidebar (keep orange brand) ─── */
+    --canvas-sidebar:  207 22% 23%;
     --canvas-sidebar-hover: 207 20% 28%;
     --canvas-sidebar-active: 207 18% 32%;
-    --canvas-brand: 24 100% 45%;         /* #E66000 Canvas orange */
-    --canvas-brand-light: 24 100% 55%;
+    --canvas-brand:    24 100% 45%;
     --canvas-nav-text: 0 0% 88%;
-    --canvas-nav-muted: 0 0% 60%;
-    --canvas-course-sidebar: 0 0% 97%;   /* light course nav */
+    --canvas-nav-muted:0 0% 60%;
     --canvas-course-border: 0 0% 88%;
 
-    /* === KAI Core Brand (Teal) === */
-    --primary: 185 62% 32%;
-    --primary-light: 185 55% 48%;
-    --primary-glow: 185 70% 58%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 215 38% 35%;
-    --secondary-foreground: 0 0% 100%;
-    --accent: 165 48% 42%;
-    --accent-foreground: 0 0% 100%;
+    /* ── KAI panel surfaces ──────────────────────── */
+    --kai-panel-bg:       0 0% 100%;
+    --kai-panel-border:   240 10% 91%;
+    --kai-panel-header:   0 0% 99%;
+    --kai-input-bg:       0 0% 98%;
+    --kai-input-border:   240 10% 86%;
+    --kai-skill-hover:    262 30% 97%;
+    --kai-skill-active-border: 262 40% 82%;
 
-    /* === KAI Panel (Superhuman clean white) === */
-    --kai-panel-bg: 0 0% 100%;
-    --kai-panel-border: 0 0% 91%;
-    --kai-panel-header: 0 0% 99%;
-    --kai-panel-section: 0 0% 97%;
-    --kai-input-bg: 0 0% 98%;
-    --kai-input-border: 0 0% 88%;
-    --kai-msg-user-bg: 185 62% 32%;
-    --kai-msg-ai-bg: 0 0% 97%;
-    --kai-msg-ai-border: 0 0% 90%;
-    --kai-skill-hover: 0 0% 96%;
-    --kai-skill-active: 185 30% 96%;
-    --kai-skill-active-border: 185 40% 82%;
+    /* ── User messages: purple; AI: light ─────────  */
+    --kai-msg-user-bg:  262 68% 40%;  /* EH purple */
+    --kai-msg-ai-bg:    240 10% 97%;
+    --kai-msg-ai-border:240 10% 90%;
 
-    /* === KAI Floating Blob === */
-    --kai-blob: 0 0% 8%;                 /* near-black */
+    /* ── Floating blob ──────────────────────────── */
+    --kai-blob:      240 20% 13%;   /* near-black */
     --kai-blob-text: 0 0% 100%;
 
-    /* === Gradients === */
-    --gradient-kai: linear-gradient(135deg, hsl(185 62% 30%), hsl(215 45% 38%));
-    --gradient-canvas-sidebar: linear-gradient(180deg, hsl(207 22% 23%), hsl(207 20% 20%));
+    /* ── App shell ──────────────────────────────── */
+    --background:        240  8% 96%;
+    --foreground:        240 20% 13%;
+    --card:              0 0% 100%;
+    --card-foreground:   240 20% 13%;
+    --popover:           0 0% 100%;
+    --popover-foreground:240 20% 13%;
+    --muted:             240  8% 93%;
+    --muted-foreground:  240 10% 52%;
+    --border:            240 10% 89%;
+    --input:             240 10% 91%;
+    --ring:              262 68% 40%;
 
-    /* === App backgrounds === */
-    --background: 0 0% 96%;
-    --foreground: 215 25% 15%;
-    --card: 0 0% 100%;
-    --card-foreground: 215 25% 15%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 15%;
-    --muted: 0 0% 94%;
-    --muted-foreground: 215 15% 48%;
-    --border: 0 0% 88%;
-    --input: 0 0% 91%;
-    --ring: 185 62% 32%;
-
-    /* === Semantic === */
-    --destructive: 0 72% 51%;
+    /* ── Semantic ───────────────────────────────── */
+    --destructive:        0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --success: 152 55% 36%;
+    --success:           152 55% 36%;
     --success-foreground: 0 0% 100%;
-    --warning: 38 90% 48%;
+    --warning:            38 90% 48%;
     --warning-foreground: 0 0% 100%;
 
-    /* === Shadows === */
-    --shadow-sm: 0 1px 3px hsl(0 0% 0% / 0.07);
-    --shadow-md: 0 4px 12px hsl(0 0% 0% / 0.09);
-    --shadow-panel: -2px 0 20px hsl(0 0% 0% / 0.08);
-    --shadow-blob: 0 4px 24px hsl(0 0% 0% / 0.28);
-    --shadow-kai: 0 4px 20px hsl(185 62% 32% / 0.18);
+    /* ── Shadows ─────────────────────────────────── */
+    --shadow-sm:    0 1px 3px hsl(240 20% 13% / 0.07);
+    --shadow-md:    0 4px 14px hsl(240 20% 13% / 0.09);
+    --shadow-panel: -2px 0 20px hsl(240 20% 13% / 0.08);
+    --shadow-blob:  0 6px 28px hsl(240 20% 13% / 0.32);
+    --shadow-kai:   0 4px 20px hsl(262 68% 40% / 0.22);
 
-    /* === Radius === */
-    --radius: 0.5rem;
+    /* ── Gradients ──────────────────────────────── */
+    --gradient-kai:    linear-gradient(135deg, hsl(262 68% 38%), hsl(262 58% 52%));
+    --gradient-header: linear-gradient(135deg, hsl(262 68% 36%), hsl(262 55% 48%));
+
+    /* ── Radius ──────────────────────────────────── */
+    --radius:    0.5rem;
     --radius-sm: 0.25rem;
     --radius-lg: 0.75rem;
     --radius-xl: 1rem;
-    --radius-2xl: 1.25rem;
-    --radius-full: 9999px;
+    --radius-2xl:1.25rem;
+    --radius-full:9999px;
 
-    /* === Transitions === */
-    --transition-fast: 0.15s cubic-bezier(0.4,0,0.2,1);
-    --transition-base: 0.25s cubic-bezier(0.4,0,0.2,1);
-    --transition-spring: 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    /* ── Transitions ─────────────────────────────── */
+    --transition-fast:  0.15s cubic-bezier(0.4,0,0.2,1);
+    --transition-base:  0.25s cubic-bezier(0.4,0,0.2,1);
+    --transition-spring:0.4s cubic-bezier(0.34,1.56,0.64,1);
   }
 }
 
 @layer base {
   * { @apply border-border box-border; }
+
   body {
     @apply bg-background text-foreground;
-    font-family: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-align: left;
   }
-  h1,h2,h3,h4 {
-    font-family: 'Space Grotesk', sans-serif;
-    letter-spacing: -0.02em;
+
+  h1,h2,h3,h4,h5,h6 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
   }
 }
 
-/* =====================
+/* =============================================
    CANVAS LMS STYLES
-   ===================== */
+   ============================================= */
 @layer components {
 
-  /* Canvas global icon rail */
   .canvas-global-nav {
     background: hsl(var(--canvas-sidebar));
-    width: 68px;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0;
+    width: 68px; flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center;
     z-index: 40;
   }
 
   .canvas-global-nav-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    width: 100%;
-    padding: 10px 0;
-    cursor: pointer;
-    position: relative;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 3px; width: 100%; padding: 10px 0;
+    cursor: pointer; position: relative;
     color: hsl(var(--canvas-nav-muted));
     transition: color var(--transition-fast), background var(--transition-fast);
   }
-
-  .canvas-global-nav-item:hover {
-    background: hsl(var(--canvas-sidebar-hover));
-    color: hsl(var(--canvas-nav-text));
-  }
-
-  .canvas-global-nav-item.active {
-    color: hsl(0 0% 100%);
-    background: hsl(var(--canvas-sidebar-active));
-  }
-
+  .canvas-global-nav-item:hover { background: hsl(var(--canvas-sidebar-hover)); color: hsl(var(--canvas-nav-text)); }
+  .canvas-global-nav-item.active { color: hsl(0 0% 100%); background: hsl(var(--canvas-sidebar-active)); }
   .canvas-global-nav-item.active::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 3px;
-    height: 28px;
-    background: hsl(var(--canvas-brand));
-    border-radius: 0 2px 2px 0;
+    content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    width: 3px; height: 28px; background: hsl(var(--canvas-brand)); border-radius: 0 2px 2px 0;
   }
+  .canvas-global-nav-label { font-size: 10px; font-weight: 500; letter-spacing: 0.01em; text-align: center; line-height: 1; }
 
-  .canvas-global-nav-label {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    text-align: center;
-    line-height: 1;
-  }
-
-  /* Canvas course nav */
   .canvas-course-nav {
-    width: 200px;
-    flex-shrink: 0;
+    width: 200px; flex-shrink: 0;
     background: hsl(0 0% 100%);
     border-right: 1px solid hsl(var(--canvas-course-border));
-    display: flex;
-    flex-direction: column;
+    display: flex; flex-direction: column;
   }
-
-  .canvas-course-header {
-    padding: 14px 16px 10px;
-    border-bottom: 1px solid hsl(var(--canvas-course-border));
-  }
-
+  .canvas-course-header { padding: 14px 16px 10px; border-bottom: 1px solid hsl(var(--canvas-course-border)); }
   .canvas-course-nav-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 18px;
-    font-size: 13px;
-    color: hsl(215 20% 35%);
-    cursor: pointer;
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 18px; font-size: 13px;
+    color: hsl(240 12% 35%); cursor: pointer;
     border-left: 3px solid transparent;
     transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
-    text-decoration: none;
+    width: 100%; text-align: left;
   }
-
-  .canvas-course-nav-item:hover {
-    background: hsl(0 0% 95%);
-    color: hsl(215 25% 20%);
-  }
-
+  .canvas-course-nav-item:hover { background: hsl(240 8% 96%); color: hsl(240 20% 20%); }
   .canvas-course-nav-item.active {
     background: hsl(24 100% 45% / 0.07);
     color: hsl(24 85% 38%);
     border-left-color: hsl(var(--canvas-brand));
     font-weight: 600;
   }
-
-  /* Canvas top header bar */
   .canvas-top-bar {
-    height: 56px;
-    background: hsl(0 0% 100%);
+    height: 56px; background: hsl(0 0% 100%);
     border-bottom: 1px solid hsl(var(--canvas-course-border));
-    display: flex;
-    align-items: center;
-    padding: 0 20px;
-    gap: 12px;
-    flex-shrink: 0;
+    display: flex; align-items: center; padding: 0 24px; gap: 12px; flex-shrink: 0;
   }
 
-  /* =====================
-     KAI PANEL (Superhuman)
-     ===================== */
+  /* =============================================
+     KAI PANEL — Employment Hero style
+     ============================================= */
 
   .kai-panel {
     background: hsl(var(--kai-panel-bg));
     border-left: 1px solid hsl(var(--kai-panel-border));
     box-shadow: var(--shadow-panel);
-    display: flex;
-    flex-direction: row;
-    flex-shrink: 0;
-    height: 100%;
-    overflow: hidden;
+    display: flex; flex-direction: row;
+    flex-shrink: 0; height: 100%; overflow: hidden;
   }
-
   .kai-inner {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    overflow: hidden;
+    flex: 1; display: flex; flex-direction: column;
+    min-width: 0; overflow: hidden;
   }
 
-  /* KAI role dropdown header */
+  /* Role header */
   .kai-role-header {
     background: hsl(var(--kai-panel-header));
     border-bottom: 1px solid hsl(var(--kai-panel-border));
     padding: 10px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
   }
-
   .kai-role-trigger {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 8px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: background var(--transition-fast);
-    flex: 1;
-    min-width: 0;
+    display: flex; align-items: center; gap: 8px;
+    padding: 5px 8px; border-radius: 8px; cursor: pointer;
+    transition: background var(--transition-fast); flex: 1; min-width: 0;
   }
-
-  .kai-role-trigger:hover {
-    background: hsl(var(--kai-skill-hover));
-  }
-
-  /* Context strip */
-  .kai-context-strip {
-    background: hsl(0 0% 98%);
-    border-bottom: 1px solid hsl(var(--kai-panel-border));
-    padding: 7px 14px;
-    font-size: 11px;
-    color: hsl(var(--muted-foreground));
-  }
+  .kai-role-trigger:hover { background: hsl(var(--kai-skill-hover)); }
 
   /* Section tabs */
   .kai-tab {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    padding: 8px 0;
-    font-size: 12px;
-    font-weight: 500;
-    color: hsl(var(--muted-foreground));
-    cursor: pointer;
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 9px 0; font-size: 12px; font-weight: 600;
+    color: hsl(var(--muted-foreground)); cursor: pointer;
     border-bottom: 2px solid transparent;
     transition: color var(--transition-fast), border-color var(--transition-fast);
+    letter-spacing: 0.01em;
   }
+  .kai-tab.active { color: hsl(var(--primary)); border-bottom-color: hsl(var(--primary)); }
+  .kai-tab:hover:not(.active) { color: hsl(var(--foreground)); background: hsl(var(--kai-skill-hover)); }
 
-  .kai-tab.active {
-    color: hsl(var(--primary));
-    border-bottom-color: hsl(var(--primary));
-  }
-
-  .kai-tab:hover:not(.active) {
-    color: hsl(var(--foreground));
-    background: hsl(var(--kai-skill-hover));
-  }
-
-  /* Message bubbles */
+  /* ── Messages ──────────────────────────────── */
   .kai-msg-user {
     background: hsl(var(--kai-msg-user-bg));
     color: hsl(0 0% 100%);
-    border-radius: 16px 16px 4px 16px;
-    padding: 9px 13px;
-    font-size: 13px;
-    line-height: 1.5;
+    border-radius: 18px 18px 4px 18px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    font-weight: 400;
     max-width: 82%;
     align-self: flex-end;
+    letter-spacing: 0;
   }
-
   .kai-msg-ai {
     background: hsl(var(--kai-msg-ai-bg));
     color: hsl(var(--foreground));
     border: 1px solid hsl(var(--kai-msg-ai-border));
-    border-radius: 16px 16px 16px 4px;
-    padding: 9px 13px;
-    font-size: 13px;
-    line-height: 1.5;
+    border-radius: 18px 18px 18px 4px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    font-weight: 400;
     max-width: 88%;
   }
 
-  /* Suggestion chips */
-  .kai-suggestion {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 9px 12px;
-    border-radius: 8px;
-    border: 1px solid hsl(var(--border));
-    background: hsl(var(--card));
-    cursor: pointer;
-    text-align: left;
+  /* ── Suggested replies (inline after AI msg) ─ */
+  .kai-suggested-reply {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1.5px solid hsl(var(--primary) / 0.28);
+    background: hsl(var(--eh-purple-light));
+    color: hsl(var(--primary));
+    font-size: 12px; font-weight: 500;
+    cursor: pointer; white-space: nowrap;
     transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
-    width: 100%;
   }
-
-  .kai-suggestion:hover {
-    background: hsl(var(--kai-skill-hover));
-    border-color: hsl(var(--primary) / 0.3);
+  .kai-suggested-reply:hover {
+    background: hsl(262 55% 90%);
+    border-color: hsl(var(--primary) / 0.55);
     transform: translateY(-1px);
   }
 
-  /* Skill row items (Superhuman list style) */
+  /* ── Suggestions strip ───────────────────────  */
+  .kai-suggestion {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 9px 12px; border-radius: 8px;
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card));
+    cursor: pointer; text-align: left; width: 100%;
+    transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+  }
+  .kai-suggestion:hover {
+    background: hsl(var(--kai-skill-hover));
+    border-color: hsl(var(--primary) / 0.35);
+    transform: translateY(-1px);
+  }
+
+  /* ── Skill rows ────────────────────────────── */
   .kai-skill-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 14px;
-    cursor: pointer;
-    border-radius: 6px;
-    margin: 1px 6px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 14px; cursor: pointer;
+    border-radius: 6px; margin: 1px 6px;
     transition: background var(--transition-fast);
   }
-
-  .kai-skill-row:hover {
-    background: hsl(var(--kai-skill-hover));
-  }
-
+  .kai-skill-row:hover { background: hsl(var(--kai-skill-hover)); }
   .kai-skill-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
+    width: 28px; height: 28px; border-radius: 6px;
     background: hsl(var(--muted));
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
     transition: background var(--transition-fast);
   }
+  .kai-skill-row:hover .kai-skill-icon { background: hsl(var(--primary) / 0.12); }
 
-  .kai-skill-row:hover .kai-skill-icon {
-    background: hsl(var(--primary) / 0.1);
-  }
-
-  /* Cluster section header */
-  .kai-cluster-header {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px 4px;
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: hsl(var(--muted-foreground));
-    margin-top: 4px;
-  }
-
-  /* Artifacts */
-  .artifact-card {
-    border: 1px solid hsl(var(--kai-panel-border));
-    border-radius: 10px;
-    overflow: hidden;
-    background: hsl(var(--card));
-    margin-top: 6px;
-  }
-
-  .artifact-header {
-    background: hsl(var(--muted));
-    padding: 7px 12px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: hsl(var(--muted-foreground));
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid hsl(var(--border));
-  }
-
-  /* Thinking block */
-  .thinking-block {
-    background: hsl(0 0% 97%);
-    border-left: 2px solid hsl(var(--primary) / 0.35);
-    padding: 8px 12px;
-    font-size: 11px;
-    color: hsl(var(--muted-foreground));
-    font-family: 'Space Grotesk', monospace;
-    border-radius: 0 6px 6px 0;
-    margin-bottom: 4px;
-  }
-
-  /* Nudge badge */
+  /* ── Nudge badge ─────────────────────────── */
   .nudge-badge {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 2px 6px;
-    border-radius: 999px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 2px 6px; border-radius: 999px;
     background: hsl(38 90% 48% / 0.12);
-    border: 1px solid hsl(38 90% 48% / 0.3);
+    border: 1px solid hsl(38 90% 48% / 0.30);
     color: hsl(38 75% 36%);
   }
 
-  /* Floating KAI blob */
+  /* ── Context chip (inside input) ────────── */
+  .kai-context-chip {
+    display: flex; align-items: center; gap: 6px;
+    padding: 4px 10px 4px 8px;
+    background: hsl(var(--eh-purple-light));
+    border: 1px solid hsl(var(--primary) / 0.2);
+    border-radius: 999px;
+    font-size: 11px; font-weight: 500;
+    color: hsl(var(--primary));
+    max-width: 100%; overflow: hidden;
+  }
+
+  /* ── Voice recording pulse ──────────────── */
+  .voice-pulse {
+    animation: voicePulse 1s ease-in-out infinite;
+  }
+
+  /* ── Artifacts ──────────────────────────── */
+  .artifact-card {
+    border: 1px solid hsl(var(--kai-panel-border));
+    border-radius: 10px; overflow: hidden;
+    background: hsl(var(--card)); margin-top: 6px;
+  }
+  .artifact-header {
+    background: hsl(262 30% 96%);
+    border-bottom: 1px solid hsl(262 25% 90%);
+    padding: 7px 12px;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.07em; text-transform: uppercase;
+    color: hsl(var(--primary));
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  /* ── Thinking block ─────────────────────── */
+  .thinking-block {
+    background: hsl(262 30% 97%);
+    border-left: 2px solid hsl(var(--primary) / 0.35);
+    padding: 8px 12px;
+    font-size: 11.5px;
+    color: hsl(var(--muted-foreground));
+    font-family: 'DM Mono', monospace;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 4px;
+    line-height: 1.6;
+  }
+
+  /* ── Floating blob ─────────────────────── */
   .kai-float-trigger {
-    position: fixed;
-    right: 0;
-    top: 50%;
+    position: fixed; right: 0; top: 50%;
     transform: translateY(-50%);
     z-index: 50;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: flex; align-items: center; gap: 8px;
     background: hsl(var(--kai-blob));
     color: hsl(var(--kai-blob-text));
     border-radius: 24px 0 0 24px;
     padding: 12px 14px 12px 16px;
-    cursor: pointer;
-    box-shadow: var(--shadow-blob);
+    cursor: pointer; box-shadow: var(--shadow-blob);
     transition: padding var(--transition-base), background var(--transition-fast);
-    writing-mode: horizontal-tb;
   }
+  .kai-float-trigger:hover { background: hsl(240 15% 18%); padding-right: 18px; }
 
-  .kai-float-trigger:hover {
-    background: hsl(0 0% 15%);
-    padding-right: 18px;
-  }
-
-  /* KAI input area */
+  /* ── Input area ─────────────────────────── */
   .kai-input-area {
     border-top: 1px solid hsl(var(--kai-panel-border));
-    padding: 10px 12px;
+    padding: 10px 12px 12px;
     background: hsl(var(--kai-panel-bg));
     flex-shrink: 0;
   }
-
   .kai-input-box {
-    display: flex;
-    align-items: flex-end;
-    gap: 8px;
+    display: flex; align-items: flex-end; gap: 8px;
     padding: 8px 10px;
-    border: 1px solid hsl(var(--kai-input-border));
-    border-radius: 10px;
+    border: 1.5px solid hsl(var(--kai-input-border));
+    border-radius: 12px;
     background: hsl(var(--kai-input-bg));
     transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
   }
-
   .kai-input-box:focus-within {
-    border-color: hsl(var(--primary) / 0.4);
-    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.08);
+    border-color: hsl(var(--primary) / 0.5);
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.09);
   }
 
-  /* Kai scroll */
-  .kai-scroll {
-    scrollbar-width: thin;
-    scrollbar-color: hsl(var(--border)) transparent;
-    overflow-y: auto;
-  }
+  /* ── Scrollbar ───────────────────────────── */
+  .kai-scroll { scrollbar-width: thin; scrollbar-color: hsl(var(--border)) transparent; overflow-y: auto; }
   .kai-scroll::-webkit-scrollbar { width: 4px; }
   .kai-scroll::-webkit-scrollbar-track { background: transparent; }
   .kai-scroll::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 9999px; }
 
-  /* Progress */
+  /* ── Progress / flashcard ────────────────── */
   .kai-progress { background: hsl(var(--muted)); border-radius: 9999px; overflow: hidden; }
   .kai-progress-fill { background: var(--gradient-kai); border-radius: 9999px; transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
 
-  /* Typing indicator */
+  /* ── Typing dots ─────────────────────────── */
   .typing-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: hsl(var(--muted-foreground));
+    width: 6px; height: 6px; border-radius: 50%;
+    background: hsl(var(--muted-foreground) / 0.7);
     animation: typingBounce 1.2s ease-in-out infinite;
   }
   .typing-dot:nth-child(2) { animation-delay: 0.2s; }
   .typing-dot:nth-child(3) { animation-delay: 0.4s; }
 
-  /* Flashcard */
+  /* ── Flashcard ───────────────────────────── */
   .flashcard { perspective: 1000px; }
-  .flashcard-inner {
-    transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
-    transform-style: preserve-3d;
-    position: relative;
-  }
+  .flashcard-inner { transition: transform 0.55s cubic-bezier(0.4,0,0.2,1); transform-style: preserve-3d; position: relative; }
   .flashcard-inner.flipped { transform: rotateY(180deg); }
   .flashcard-front, .flashcard-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .flashcard-back { transform: rotateY(180deg); position: absolute; inset: 0; }
 }
 
-/* Keyframes */
+/* ── Keyframes ──────────────────────────────── */
 @keyframes typingBounce {
-  0%,60%,100% { transform: translateY(0); opacity: 0.6; }
-  30% { transform: translateY(-5px); opacity: 1; }
+  0%,60%,100% { transform: translateY(0); opacity: 0.5; }
+  30%          { transform: translateY(-5px); opacity: 1; }
 }
 @keyframes fadeInUp {
-  from { transform: translateY(10px); opacity: 0; }
-  to   { transform: translateY(0); opacity: 1; }
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
 }
 @keyframes scaleIn {
   from { transform: scale(0.95); opacity: 0; }
-  to   { transform: scale(1); opacity: 1; }
+  to   { transform: scale(1);    opacity: 1; }
 }
-@keyframes slideInRight {
-  from { transform: translateX(40px); opacity: 0; }
-  to   { transform: translateX(0); opacity: 1; }
+@keyframes voicePulse {
+  0%,100% { box-shadow: 0 0 0 0 hsl(0 72% 51% / 0.5); }
+  50%     { box-shadow: 0 0 0 8px hsl(0 72% 51% / 0);  }
 }
 @keyframes accordion-down {
   from { height: 0; opacity: 0; }
@@ -557,11 +443,6 @@
   from { height: var(--radix-accordion-content-height); opacity: 1; }
   to   { height: 0; opacity: 0; }
 }
-@keyframes shimmer {
-  0%  { background-position: -200% 0; }
-  100%{ background-position:  200% 0; }
-}
 
-.animate-fade-in-up  { animation: fadeInUp 0.28s ease forwards; }
-.animate-scale-in    { animation: scaleIn 0.2s ease forwards; }
-.animate-slide-in-right { animation: slideInRight 0.3s ease forwards; }
+.animate-fade-in-up     { animation: fadeInUp 0.28s ease forwards; }
+.animate-scale-in       { animation: scaleIn 0.2s ease forwards; }

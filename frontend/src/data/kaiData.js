@@ -490,6 +490,37 @@ export const MOCK_CONVERSATIONS = {
   },
 };
 
+// === PER-MESSAGE SUGGESTED REPLIES ===
+// Shown as chips below each AI response to reduce typing
+export const MESSAGE_SUGGESTIONS = {
+  [ROLES.HIGHER_ED_STUDENT]: {
+    default: [
+      'Make flashcards from this',
+      'Explain more simply',
+      'Quiz me on this',
+    ],
+    study: ['Give me an example', 'How does this relate to my essay?', 'What are the key takeaways?'],
+    create: ['Show me the next card', 'Quiz me on these', 'Explain the hardest one'],
+    assignment: ['Review my draft', 'What sources should I use?', 'Help me structure this'],
+    progress: ['What should I do next?', 'Show my upcoming deadlines', 'Create a study plan'],
+  },
+  [ROLES.HIGHER_ED_INSTRUCTOR]: {
+    default: ['Draft a message to them', 'Show full class report', 'Build a quiz for this module'],
+    class_awareness: ['Who needs a message today?', 'Show week-over-week trend', 'Export this report'],
+    content_gen: ['Add one more criterion', 'Make it harder', 'Send to students'],
+  },
+  [ROLES.K12_TEACHER]: {
+    default: ['Create lesson variants for them', 'Draft a parent note', 'Show the whole class'],
+    intervention: ['Send the nudge now', 'Schedule a check-in', 'Notify the counselor'],
+    personalization: ['Preview the simplified path', 'Assign to those students', 'Add more scaffolding'],
+  },
+  [ROLES.K12_STUDENT]: {
+    default: ['Show me an example', 'Make flashcards!', 'Quiz me on this 🎯'],
+    understand: ['Say it even simpler', 'Why does this matter?', 'What will be on the quiz?'],
+    assignment_help: ['What do I do first?', 'Can you give me a hint?', 'Check my answer'],
+  },
+};
+
 // === CONVERSATION FLOWS for interactive responses ===
 export const QUICK_REPLIES = {
   [ROLES.HIGHER_ED_STUDENT]: [
