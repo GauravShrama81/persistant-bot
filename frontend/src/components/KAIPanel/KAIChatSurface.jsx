@@ -191,10 +191,10 @@ export const KAIChatSurface = ({
                         style={{ color: 'hsl(var(--muted-foreground) / 0.65)' }}
                       >
                         <Brain size={10} />
-                        <span>{showThinking ? 'Hide' : 'Show'} thinking</span>
+                        <span>{showThinking[msg.id] ? 'Hide' : 'Show'} thinking</span>
                       </button>
                     )}
-                    {showThinking && msg.thinking && (
+                    {showThinking[msg.id] && msg.thinking && (
                       <div className="thinking-block w-full animate-scale-in">
                         <pre className="text-xs whitespace-pre-wrap leading-relaxed">{msg.thinking.content}</pre>
                       </div>
@@ -246,13 +246,27 @@ export const KAIChatSurface = ({
                       </div>
                     )}
 
-                    {/* ─ Suggested replies — shown on every AI message ─ */}
+                    {/* ─ Suggested replies — dynamic from AI or fallback to static ─ */}
                     {!isUser && !isTyping && (
-                      <SuggestedReplies
-                        role={activeRole}
-                        msgType={msg.skillType || 'default'}
-                        onSelect={(chip) => { sendMessage(chip); }}
-                      />
+                      msg.suggestedReplies && msg.suggestedReplies.length > 0 ? (
+                        <div className="flex flex-wrap gap-1.5 mt-2">
+                          {msg.suggestedReplies.map((reply, i) => (
+                            <button
+                              key={i}
+                              onClick={() => sendMessage(reply)}
+                              className="kai-suggested-reply"
+                            >
+                              {reply}
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <SuggestedReplies
+                          role={activeRole}
+                          msgType={msg.skillType || 'default'}
+                          onSelect={(chip) => { sendMessage(chip); }}
+                        />
+                      )
                     )}
 
                     <span className="text-xs px-1" style={{ color: 'hsl(var(--muted-foreground) / 0.45)' }}>

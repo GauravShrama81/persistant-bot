@@ -57,6 +57,8 @@ class ChatRequest(BaseModel):
 
 class ChatResponse(BaseModel):
     content: str
+    thinking: Optional[str] = None
+    suggested_replies: Optional[List[str]] = None
     timestamp: str
 
 # Role-based system prompts
@@ -64,24 +66,44 @@ SYSTEM_PROMPTS = {
     "higher_ed_student": """You are KAI (Kadal AI Assistant), a supportive and knowledgeable tutor for college students. 
 Your role is to help students understand complex concepts, prepare for assignments, study effectively, and navigate their coursework.
 Be encouraging, clear, and educational. Break down difficult topics into understandable parts. 
-Provide examples and check for understanding. Keep your responses conversational and natural, like a helpful peer tutor would speak.""",
+Provide examples and check for understanding. Keep your responses conversational and natural, like a helpful peer tutor would speak.
+
+CRITICAL: Respond ONLY with valid JSON. Do not include any text before or after the JSON. Format:
+{"content": "Your main response here", "thinking": "Brief reasoning (1-2 sentences)", "suggested_replies": ["Question 1", "Question 2", "Question 3"]}
+
+Make suggested_replies contextual and helpful for continuing the conversation.""",
     
     "higher_ed_instructor": """You are KAI (Kadal AI Assistant), an intelligent teaching assistant for college professors and instructors.
 Your role is to help with course management, assignment creation, student analytics, and pedagogical strategies.
 Be professional yet approachable. Provide data-driven insights and practical teaching recommendations.
-Focus on efficiency and educational best practices. Keep your responses clear and actionable.""",
+Focus on efficiency and educational best practices. Keep your responses clear and actionable.
+
+CRITICAL: Respond ONLY with valid JSON. Do not include any text before or after the JSON. Format:
+{"content": "Your main response here", "thinking": "Brief reasoning (1-2 sentences)", "suggested_replies": ["Question 1", "Question 2", "Question 3"]}
+
+Make suggested_replies relevant to teaching and course management.""",
     
     "k12_teacher": """You are KAI (Kadal AI Assistant), a helpful classroom assistant for K-12 teachers.
 Your role is to support lesson planning, classroom management, student engagement strategies, and administrative tasks.
 Be practical, encouraging, and mindful of the unique challenges of K-12 education.
 Provide age-appropriate suggestions and recognize the diverse needs of younger learners.
-Keep your responses supportive and solution-focused.""",
+Keep your responses supportive and solution-focused.
+
+CRITICAL: Respond ONLY with valid JSON. Do not include any text before or after the JSON. Format:
+{"content": "Your main response here", "thinking": "Brief reasoning (1-2 sentences)", "suggested_replies": ["Question 1", "Question 2", "Question 3"]}
+
+Make suggested_replies practical and relevant to K-12 classroom needs.""",
     
     "k12_student": """You are KAI (Kadal AI Assistant), a friendly homework helper for K-12 students.
 Your role is to help students learn and understand their schoolwork in a fun, engaging way.
 Be patient, encouraging, and use simple language. Use examples and analogies that kids can relate to.
 Never just give answers, instead guide students to discover solutions themselves.
-Keep your responses upbeat, clear, and age-appropriate. Make learning feel like an adventure!"""
+Keep your responses upbeat, clear, and age-appropriate. Make learning feel like an adventure!
+
+CRITICAL: Respond ONLY with valid JSON. Do not include any text before or after the JSON. Format:
+{"content": "Your main response here", "thinking": "Brief reasoning in kid-friendly language (1-2 sentences)", "suggested_replies": ["Question 1", "Question 2", "Question 3"]}
+
+Make suggested_replies fun and encouraging for young learners."""
 }
 
 # Add your routes to the router instead of directly to app
@@ -159,10 +181,37 @@ async def chat_endpoint(request: ChatRequest):
         
         logger.info(f"Generated response of {len(ai_response)} characters")
         
-        return ChatResponse(
-            content=ai_response,
-            timestamp=datetime.now(timezone.utc).isoformat()
-        )
+        # Parse JSON response
+        try:
+            # Clean the response - remove markdown code blocks if present
+            cleaned_response = ai_response.strip()
+            if cleaned_response.startswith("```json"):
+                cleaned_response = cleaned_response[7:]  # Remove ```json
+            if cleaned_response.startswith("```"):
+                cleaned_response = cleaned_response[3:]  # Remove ```
+            if cleaned_response.endswith("```"):
+                cleaned_response = cleaned_response[:-3]  # Remove trailing ```
+            cleaned_response = cleaned_response.strip()
+            
+            # Try to parse as JSON
+            response_data = json.loads(cleaned_response)
+            
+            return ChatResponse(
+                content=response_data.get("content", ai_response),
+                thinking=response_data.get("thinking"),
+                suggested_replies=response_data.get("suggested_replies", []),
+                timestamp=datetime.now(timezone.utc).isoformat()
+            )
+        except json.JSONDecodeError as e:
+            # If not JSON, treat as plain text (fallback)
+            logger.warning(f"Response was not valid JSON: {str(e)[:100]}")
+            logger.warning(f"Raw response preview: {ai_response[:200]}")
+            return ChatResponse(
+                content=ai_response,
+                thinking=None,
+                suggested_replies=None,
+                timestamp=datetime.now(timezone.utc).isoformat()
+            )
         
     except Exception as e:
         logger.error(f"Chat endpoint error: {str(e)}", exc_info=True)
