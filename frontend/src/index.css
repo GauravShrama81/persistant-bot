@@ -13,8 +13,8 @@
 @layer base {
   :root {
     /* ── Employment Hero palette ─────────────────── */
-    --eh-purple:        262 68% 40%;   /* #4B2D9C  deep brand purple */
-    --eh-purple-mid:    262 60% 54%;   /* #7B52CC  mid purple        */
+    --eh-purple:        262 55% 39%;   /* #4B2D9C  deep brand purple */
+    --eh-purple-mid:    262 48% 55%;   /* #7B52CC  mid purple        */
     --eh-purple-light:  262 55% 93%;   /* #EDE8F9  pale purple tint  */
     --eh-teal:          176 100% 36%;  /* #00B5AA  brand teal        */
     --eh-teal-light:    176 80%  92%;  /* #D6F6F4  pale teal tint    */
@@ -23,9 +23,9 @@
     --eh-muted:         240  8%  58%;  /* #888899  muted text        */
 
     /* ── KAI semantic tokens (maps to EH palette) ─ */
-    --primary:            262 68% 40%;
-    --primary-light:      262 60% 54%;
-    --primary-glow:       262 55% 65%;
+    --primary:            262 55% 39%;
+    --primary-light:      262 48% 55%;
+    --primary-glow:       262 45% 65%;
     --primary-foreground: 0 0% 100%;
 
     --secondary:           176 100% 36%;
@@ -87,11 +87,11 @@
     --shadow-md:    0 4px 14px hsl(240 20% 13% / 0.09);
     --shadow-panel: -2px 0 20px hsl(240 20% 13% / 0.08);
     --shadow-blob:  0 6px 28px hsl(240 20% 13% / 0.32);
-    --shadow-kai:   0 4px 20px hsl(262 68% 40% / 0.22);
+    --shadow-kai:   0 4px 20px hsl(262 55% 39% / 0.22);
 
     /* ── Gradients ──────────────────────────────── */
-    --gradient-kai:    linear-gradient(135deg, hsl(262 68% 38%), hsl(262 58% 52%));
-    --gradient-header: linear-gradient(135deg, hsl(262 68% 36%), hsl(262 55% 48%));
+    --gradient-kai:    linear-gradient(135deg, hsl(262 55% 37%), hsl(262 48% 50%));
+    --gradient-header: linear-gradient(135deg, hsl(262 55% 35%), hsl(262 48% 48%));
 
     /* ── Radius ──────────────────────────────────── */
     --radius:    0.5rem;

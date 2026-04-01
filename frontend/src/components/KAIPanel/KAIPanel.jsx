@@ -28,8 +28,8 @@ const roleIcons = {
 };
 
 const roleColors = {
-  [ROLES.HIGHER_ED_STUDENT]: 'hsl(262 68% 40%)',
-  [ROLES.HIGHER_ED_INSTRUCTOR]: 'hsl(262 60% 54%)',
+  [ROLES.HIGHER_ED_STUDENT]: 'hsl(262 55% 39%)',
+  [ROLES.HIGHER_ED_INSTRUCTOR]: 'hsl(262 48% 55%)',
   [ROLES.K12_TEACHER]: 'hsl(176 100% 36%)',
   [ROLES.K12_STUDENT]: 'hsl(30 85% 55%)',
 };
