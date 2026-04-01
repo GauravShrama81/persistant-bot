@@ -6,10 +6,11 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List, Optional
+from typing import List, Optional, Dict, Any
 import uuid
 from datetime import datetime, timezone
 from emergentintegrations.llm.chat import LlmChat, UserMessage
+import json
 
 
 ROOT_DIR = Path(__file__).parent
@@ -125,25 +126,38 @@ async def chat_endpoint(request: ChatRequest):
             SYSTEM_PROMPTS["higher_ed_student"]  # Default fallback
         )
         
-        # Generate a session ID based on persona (you can make this more sophisticated)
-        session_id = f"kai_session_{request.persona}_{datetime.now(timezone.utc).strftime('%Y%m%d')}"
-        
-        # Initialize LlmChat with emergentintegrations
-        chat = LlmChat(
-            api_key=os.environ.get('EMERGENT_LLM_KEY'),
-            session_id=session_id,
-            system_message=system_prompt
-        ).with_model("openai", "gpt-4o")
+        # Build initial_messages array from conversation history (excluding the last message)
+        initial_messages = []
+        if len(request.messages) > 1:
+            for msg in request.messages[:-1]:  # All messages except the last one
+                initial_messages.append({
+                    "role": msg.role,
+                    "content": msg.content
+                })
         
         # Get the last user message (the current request)
-        if request.messages and len(request.messages) > 0:
-            last_message = request.messages[-1]
-            user_msg = UserMessage(text=last_message.content)
-            
-            # Send message and get response
-            ai_response = await chat.send_message(user_msg)
-        else:
-            ai_response = "Hello! How can I help you today?"
+        last_message = request.messages[-1] if request.messages else None
+        if not last_message:
+            return ChatResponse(
+                content="Hello! How can I help you today?",
+                timestamp=datetime.now(timezone.utc).isoformat()
+            )
+        
+        logger.info(f"Chat request for persona '{request.persona}' with {len(request.messages)} messages (history: {len(initial_messages)})")
+        
+        # Initialize LlmChat with conversation history
+        chat = LlmChat(
+            api_key=os.environ.get('EMERGENT_LLM_KEY'),
+            session_id=f"kai_{request.persona}_{datetime.now(timezone.utc).strftime('%Y%m%d%H')}",
+            system_message=system_prompt,
+            initial_messages=initial_messages if initial_messages else None
+        ).with_model("openai", "gpt-4o")
+        
+        # Send the current message
+        user_msg = UserMessage(text=last_message.content)
+        ai_response = await chat.send_message(user_msg)
+        
+        logger.info(f"Generated response of {len(ai_response)} characters")
         
         return ChatResponse(
             content=ai_response,
@@ -151,7 +165,7 @@ async def chat_endpoint(request: ChatRequest):
         )
         
     except Exception as e:
-        logger.error(f"Chat endpoint error: {str(e)}")
+        logger.error(f"Chat endpoint error: {str(e)}", exc_info=True)
         # Return a friendly error message
         return ChatResponse(
             content="I apologize, but I'm having trouble connecting right now. Please try again in a moment.",
