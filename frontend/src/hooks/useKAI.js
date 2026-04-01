@@ -153,18 +153,76 @@ export function useKAI() {
     setIsTyping(true);
     scrollToBottom();
 
-    // Simulate AI response delay
-    const delay = 1000 + Math.random() * 1000;
-    setTimeout(() => {
-      const aiResponse = generateAIResponse(message);
+    try {
+      // Call the real backend API
+      const API_URL = process.env.REACT_APP_BACKEND_URL;
+      
+      // Build the conversation history for the API
+      const conversationHistory = [
+        ...(conversations[activeRole] || []).map(msg => ({
+          role: msg.role === 'assistant' ? 'assistant' : 'user',
+          content: msg.content
+        })),
+        { role: 'user', content: message }
+      ];
+
+      const response = await fetch(`${API_URL}/api/chat`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          messages: conversationHistory,
+          persona: activeRole
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to get AI response');
+      }
+
+      const data = await response.json();
+      
+      const aiResponse = {
+        id: `msg_${Date.now()}`,
+        role: 'assistant',
+        content: data.content,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        thinking: null,
+        artifacts: [],
+        sources: [],
+        actions: [],
+      };
+
       setConversations(prev => ({
         ...prev,
         [activeRole]: [...(prev[activeRole] || []), aiResponse]
       }));
       setIsTyping(false);
       scrollToBottom();
-    }, delay);
-  }, [activeRole, generateAIResponse, scrollToBottom]);
+    } catch (error) {
+      console.error('Error sending message:', error);
+      
+      // Fallback error message
+      const errorResponse = {
+        id: `msg_${Date.now()}`,
+        role: 'assistant',
+        content: "I apologize, but I'm having trouble connecting right now. Please try again in a moment.",
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        thinking: null,
+        artifacts: [],
+        sources: [],
+        actions: [],
+      };
+      
+      setConversations(prev => ({
+        ...prev,
+        [activeRole]: [...(prev[activeRole] || []), errorResponse]
+      }));
+      setIsTyping(false);
+      scrollToBottom();
+    }
+  }, [activeRole, conversations, scrollToBottom]);
 
   const handleSuggestionClick = useCallback((suggestion) => {
     sendMessage(suggestion.label);

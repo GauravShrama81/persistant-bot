@@ -6,9 +6,10 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
+from emergentintegrations.llm.chat import LlmChat, UserMessage
 
 
 ROOT_DIR = Path(__file__).parent
@@ -36,6 +37,44 @@ class StatusCheck(BaseModel):
 
 class StatusCheckCreate(BaseModel):
     client_name: str
+
+# Chat Models
+class ChatMessage(BaseModel):
+    role: str  # "user" or "assistant"
+    content: str
+
+class ChatRequest(BaseModel):
+    messages: List[ChatMessage]
+    persona: str  # higher_ed_student, higher_ed_instructor, k12_teacher, k12_student
+
+class ChatResponse(BaseModel):
+    content: str
+    timestamp: str
+
+# Role-based system prompts
+SYSTEM_PROMPTS = {
+    "higher_ed_student": """You are KAI (Kadal AI Assistant), a supportive and knowledgeable tutor for college students. 
+Your role is to help students understand complex concepts, prepare for assignments, study effectively, and navigate their coursework.
+Be encouraging, clear, and educational. Break down difficult topics into understandable parts. 
+Provide examples and check for understanding. Keep your responses conversational and natural, like a helpful peer tutor would speak.""",
+    
+    "higher_ed_instructor": """You are KAI (Kadal AI Assistant), an intelligent teaching assistant for college professors and instructors.
+Your role is to help with course management, assignment creation, student analytics, and pedagogical strategies.
+Be professional yet approachable. Provide data-driven insights and practical teaching recommendations.
+Focus on efficiency and educational best practices. Keep your responses clear and actionable.""",
+    
+    "k12_teacher": """You are KAI (Kadal AI Assistant), a helpful classroom assistant for K-12 teachers.
+Your role is to support lesson planning, classroom management, student engagement strategies, and administrative tasks.
+Be practical, encouraging, and mindful of the unique challenges of K-12 education.
+Provide age-appropriate suggestions and recognize the diverse needs of younger learners.
+Keep your responses supportive and solution-focused.""",
+    
+    "k12_student": """You are KAI (Kadal AI Assistant), a friendly homework helper for K-12 students.
+Your role is to help students learn and understand their schoolwork in a fun, engaging way.
+Be patient, encouraging, and use simple language. Use examples and analogies that kids can relate to.
+Never just give answers, instead guide students to discover solutions themselves.
+Keep your responses upbeat, clear, and age-appropriate. Make learning feel like an adventure!"""
+}
 
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
@@ -65,6 +104,52 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+@api_router.post("/chat", response_model=ChatResponse)
+async def chat_endpoint(request: ChatRequest):
+    """
+    Handle chat requests with role-based AI responses.
+    Accepts conversation history and persona type.
+    """
+    try:
+        # Get the appropriate system prompt based on persona
+        system_prompt = SYSTEM_PROMPTS.get(
+            request.persona, 
+            SYSTEM_PROMPTS["higher_ed_student"]  # Default fallback
+        )
+        
+        # Generate a session ID based on persona (you can make this more sophisticated)
+        session_id = f"kai_session_{request.persona}_{datetime.now(timezone.utc).strftime('%Y%m%d')}"
+        
+        # Initialize LlmChat with emergentintegrations
+        chat = LlmChat(
+            api_key=os.environ.get('EMERGENT_LLM_KEY'),
+            session_id=session_id,
+            system_message=system_prompt
+        ).with_model("openai", "gpt-4o")
+        
+        # Get the last user message (the current request)
+        if request.messages and len(request.messages) > 0:
+            last_message = request.messages[-1]
+            user_msg = UserMessage(text=last_message.content)
+            
+            # Send message and get response
+            ai_response = await chat.send_message(user_msg)
+        else:
+            ai_response = "Hello! How can I help you today?"
+        
+        return ChatResponse(
+            content=ai_response,
+            timestamp=datetime.now(timezone.utc).isoformat()
+        )
+        
+    except Exception as e:
+        logger.error(f"Chat endpoint error: {str(e)}")
+        # Return a friendly error message
+        return ChatResponse(
+            content="I apologize, but I'm having trouble connecting right now. Please try again in a moment.",
+            timestamp=datetime.now(timezone.utc).isoformat()
+        )
 
 # Include the router in the main app
 app.include_router(api_router)

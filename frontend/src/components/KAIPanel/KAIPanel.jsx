@@ -177,7 +177,7 @@ export const KAIPanel = ({
               <Sparkles size={10} className="text-white" />
             </div>
             <span className="text-xs font-bold" style={{ color: 'hsl(var(--primary))' }}>KAI</span>
-            <span className="text-xs text-muted-foreground">— Kadal AI Assistant</span>
+            <span className="text-xs text-muted-foreground">Kadal AI Assistant</span>
             <span className="ml-auto text-xs px-1.5 py-0.5 rounded-full font-semibold"
               style={{ background: 'hsl(var(--primary) / 0.1)', color: 'hsl(var(--primary))' }}
             >Beta</span>
