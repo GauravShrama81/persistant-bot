@@ -73,68 +73,6 @@ export function useKAI() {
     setShowThinking(prev => ({ ...prev, [msgId]: !prev[msgId] }));
   }, []);
 
-  const generateAIResponse = useCallback((userMessage) => {
-    const lowerMsg = userMessage.toLowerCase();
-    let responseContent = '';
-    let artifacts = [];
-    let actions = [];
-    let sources = [];
-    let thinkingContent = '';
-
-    // Determine response based on keywords
-    if (lowerMsg.includes('flashcard') || lowerMsg.includes('flash card')) {
-      const key = activeRole === ROLES.K12_STUDENT ? 'flashcards_k12' : 'flashcards';
-      responseContent = 'Here are your flashcards! Click any card to flip it and reveal the answer.';
-      artifacts = [AI_RESPONSES[key]];
-      thinkingContent = 'Skill: Flashcard Forge\nSource: Current module content\nMethod: Extracting key terms and definitions';
-    } else if (lowerMsg.includes('quiz') || lowerMsg.includes('test me') || lowerMsg.includes('practice')) {
-      const key = activeRole === ROLES.K12_STUDENT ? 'quiz_k12' : 'quiz';
-      responseContent = "Let's see how you're doing! Take this practice quiz based on the current module.";
-      artifacts = [AI_RESPONSES[key]];
-      thinkingContent = 'Skill: Quiz Me\nCalibrated to: Module 3 content, Bloom\'s Taxonomy Level 2-3\nQuestion types: Application, Analysis';
-    } else if (lowerMsg.includes('rubric')) {
-      responseContent = 'Here is a scoring rubric for the Algorithmic Fairness essay, aligned to your assignment requirements.';
-      artifacts = [AI_RESPONSES['rubric']];
-      thinkingContent = 'Skill: Rubric Builder\nAligned to: Assignment description, course learning outcomes\nCriteria: Based on academic writing standards';
-    } else if (lowerMsg.includes('lesson variant') || lowerMsg.includes('variant')) {
-      responseContent = "I've created 3 lesson variants for Chapter 4 tailored to different learner profiles in your class.";
-      artifacts = [AI_RESPONSES['lesson_variants']];
-      thinkingContent = 'Skill: Lesson Variant Generator\nBased on: Reading levels, learning styles in class\nRequires: Teacher review before activation';
-    } else if (lowerMsg.includes('explain') || lowerMsg.includes('what is') || lowerMsg.includes('tell me')) {
-      if (activeRole === ROLES.K12_STUDENT) {
-        responseContent = 'Great question! Here\'s a simple way to understand it — no confusing words, I promise! 😊';
-        thinkingContent = 'Grade 7 explanation\nUsing analogies and simple language\nGrounded in lesson content';
-      } else {
-        responseContent = 'Let me explain this clearly using your course materials as context.';
-        thinkingContent = 'Skill: Explain This (Standard mode)\nSource: Module 3 course readings\nApproach: Conceptual explanation with examples';
-        sources = [{ label: 'Module 3 Reading Material', page: 'pp. 12-24' }];
-      }
-    } else if (lowerMsg.includes('at-risk') || lowerMsg.includes('at risk') || lowerMsg.includes('struggling')) {
-      responseContent = "Here's a summary of students showing risk signals based on activity, scores, and engagement data.";
-      thinkingContent = 'Skill: At-Risk Radar\nSignals: Activity (7 days), Score trends, Submission history\nRanked by severity';
-    } else if (lowerMsg.includes('nudge') || lowerMsg.includes('message') || lowerMsg.includes('draft')) {
-      responseContent = "I've drafted a message you can review and personalize before sending.";
-      thinkingContent = 'Skill: Nudge Composer\nTone: Warm & encouraging\nAge-appropriate: Yes\nPersonalized to: Student progress data';
-    } else if (lowerMsg.includes('progress') || lowerMsg.includes('how am i doing')) {
-      responseContent = "Here's your current progress snapshot for CS 401, Module 3.";
-      thinkingContent = 'Skill: Progress Pulse\nData: Completion %, scores, upcoming deadlines\nRefreshed: 5 min ago';
-    } else {
-      responseContent = "I understand! Let me help you with that. I'm analyzing your current context in the LMS to give you the most relevant response.";
-      thinkingContent = 'Analyzing context: Current page, user role, recent activity\nSelecting appropriate skill...';
-    }
-
-    return {
-      id: `msg_${Date.now()}`,
-      role: 'assistant',
-      content: responseContent,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      thinking: { visible: false, content: thinkingContent },
-      artifacts,
-      sources,
-      actions,
-    };
-  }, [activeRole]);
-
   const sendMessage = useCallback(async (message) => {
     if (!message.trim()) return;
 
