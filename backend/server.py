@@ -90,6 +90,7 @@ class ChatMessage(BaseModel):
 class ChatRequest(BaseModel):
     messages: List[ChatMessage]
     persona: str  # higher_ed_student, higher_ed_instructor, k12_teacher, k12_student
+    lms_context: Optional[Dict[str, Any]] = None  # LMS screen context data
 
 class ChatResponse(BaseModel):
     content: str
@@ -253,11 +254,22 @@ async def chat_endpoint(request: ChatRequest):
         
         logger.info(f"Chat request for persona '{request.persona}' with {len(request.messages)} messages (history: {len(initial_messages)})")
         
+        # Add LMS context to system prompt if provided
+        system_prompt_with_context = system_prompt
+        if request.lms_context:
+            context_str = json.dumps(request.lms_context, indent=2)
+            system_prompt_with_context = f"""{system_prompt}
+
+CURRENT LMS CONTEXT (Use this actual data in your responses):
+{context_str}
+
+When generating responses, tables, or reports, USE THIS EXACT DATA. Reference specific student names, scores, and stats from the context."""
+        
         # Initialize LlmChat with conversation history
         chat = LlmChat(
             api_key=os.environ.get('EMERGENT_LLM_KEY'),
             session_id=f"kai_{request.persona}_{datetime.now(timezone.utc).strftime('%Y%m%d%H')}",
-            system_message=system_prompt,
+            system_message=system_prompt_with_context,
             initial_messages=initial_messages if initial_messages else None
         ).with_model("openai", "gpt-4o")
         

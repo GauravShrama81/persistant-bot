@@ -3,6 +3,7 @@ import {
   ROLES, ROLE_CONFIG, SKILL_CLUSTERS, INITIAL_SUGGESTIONS,
   MOCK_CONVERSATIONS, QUICK_REPLIES, AI_RESPONSES, LMS_CONTEXTS
 } from '../data/kaiData';
+import { LMS_CONTEXT_DATA } from '../data/lmsContext';
 
 const DEFAULT_ROLE = ROLES.HIGHER_ED_STUDENT;
 
@@ -111,7 +112,8 @@ export function useKAI() {
         },
         body: JSON.stringify({
           messages: conversationHistory,
-          persona: activeRole
+          persona: activeRole,
+          lms_context: LMS_CONTEXT_DATA[activeRole] || null
         })
       });
 
