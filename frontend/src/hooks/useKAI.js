@@ -128,7 +128,7 @@ export function useKAI() {
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         thinking: data.thinking ? { visible: false, content: data.thinking } : null,
         suggestedReplies: data.suggested_replies || [],
-        artifacts: [],
+        artifacts: data.artifacts || [],
         sources: [],
         actions: [],
       };

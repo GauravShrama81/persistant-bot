@@ -1,5 +1,8 @@
 import React, { useCallback, useRef } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { KAIArtifactCard } from './KAIArtifactCard';
+import ArtifactRenderer from './ArtifactRenderer';
 import { ROLE_CONFIG, MESSAGE_SUGGESTIONS } from '../../data/kaiData';
 import { useVoiceInput } from '../../hooks/useVoiceInput';
 import {
@@ -201,15 +204,33 @@ export const KAIChatSurface = ({
                     )}
 
                     {/* Bubble */}
-                    {isUser
-                      ? <div className="kai-msg-user">{msg.content}</div>
-                      : <div className="kai-msg-ai"><Fmt text={msg.content} /></div>
-                    }
+                    {isUser ? (
+                      <div className="kai-msg-user">{msg.content}</div>
+                    ) : (
+                      <div className="kai-msg-ai prose prose-sm max-w-none">
+                        <ReactMarkdown 
+                          remarkPlugins={[remarkGfm]}
+                          components={{
+                            // Customize markdown rendering
+                            p: ({node, ...props}) => <p className="mb-2 last:mb-0" {...props} />,
+                            ul: ({node, ...props}) => <ul className="mb-2 list-disc list-inside" {...props} />,
+                            ol: ({node, ...props}) => <ol className="mb-2 list-decimal list-inside" {...props} />,
+                            code: ({node, inline, ...props}) => 
+                              inline ? 
+                                <code className="px-1.5 py-0.5 rounded text-xs font-mono" style={{backgroundColor: 'hsl(var(--muted))'}} {...props} /> :
+                                <code className="block p-2 rounded text-xs font-mono my-2" style={{backgroundColor: 'hsl(var(--muted))'}} {...props} />,
+                            strong: ({node, ...props}) => <strong className="font-semibold" style={{color: 'hsl(var(--primary))'}} {...props} />,
+                          }}
+                        >
+                          {msg.content}
+                        </ReactMarkdown>
+                      </div>
+                    )}
 
-                    {/* Artifacts */}
+                    {/* Artifacts - use new renderer */}
                     {!isUser && msg.artifacts?.map((artifact, i) => (
                       <div key={i} className="w-full animate-scale-in">
-                        <KAIArtifactCard artifact={artifact} />
+                        <ArtifactRenderer artifact={artifact} />
                       </div>
                     ))}
 
